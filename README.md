@@ -41,3 +41,5 @@ As rotas de perfis e acompanhamento exigem autenticação. Não há cadastro pú
 - **Sequência lógica** e **rotina visual**: atividades interativas sem registro automático.
 
 Para executar os testes de regras do jogo da velha, use `npm test` (Node.js com suporte ao `node:test`). Os resultados das partidas não são gravados no backend.
+
+- **Jogo de damas** (segunda atividade): tabuleiro iniciante 6×6 (6 peças por lado) e clássico 8×8 (12 peças por lado), em dupla ou contra computador básico. Inclui captura obrigatória, lei da maioria, capturas múltiplas, damas voadoras e coroação. Inclui empate simplificado de 40 meios-lances de damas sem capturas ou movimentos de pedras. Não contempla todas as condições especiais de empate do regulamento oficial.

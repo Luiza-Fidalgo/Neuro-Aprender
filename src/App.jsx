@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import Associacao from './Associacao'
 import JogoDaVelha from './JogoDaVelha'
+import Damas from './Damas'
 import SequenciaLogica from './SequenciaLogica'
 import RotinaVisual from './RotinaVisual'
 import Perfis from './Perfis'
@@ -19,7 +20,7 @@ const paginas = [
 const recursos = [
   {
     titulo: 'Atividades pedagógicas',
-    texto: 'Jogo da velha, memória e sequência lógica, com atividades no próprio ritmo.',
+    texto: 'Jogo da velha, damas, memória e sequência lógica, no próprio ritmo.',
     pagina: 'Atividades',
     simbolo: '✦',
     classe: 'lilas'
@@ -257,10 +258,13 @@ function App() {
             <section className="pagina-secao">
               <p className="sobrelinha">Atividades pedagógicas</p>
               <h1>Aprender com atividades visuais.</h1>
-              <p className="descricao">Explore três jogos visuais sem cronômetro ou penalidades. Cada atividade pode ser mediada por um profissional.</p>
+              <p className="descricao">Explore quatro jogos visuais sem cronômetro ou penalidades. Cada atividade pode ser mediada por um profissional.</p>
               <div className="seletor-atividades" role="group" aria-label="Escolha a atividade pedagógica">
                 <button type="button" aria-pressed={atividadeAtual === 'velha'} onClick={() => setAtividadeAtual('velha')}>
                   Jogo da velha
+                </button>
+                <button type="button" aria-pressed={atividadeAtual === 'damas'} onClick={() => setAtividadeAtual('damas')}>
+                  Jogo de damas
                 </button>
                 <button type="button" aria-pressed={atividadeAtual === 'associacao'} onClick={() => setAtividadeAtual('associacao')}>
                   Jogo da memória
@@ -269,7 +273,7 @@ function App() {
                   Sequência lógica
                 </button>
               </div>
-              {atividadeAtual === 'velha' ? <JogoDaVelha /> : atividadeAtual === 'associacao' ? <Associacao /> : <SequenciaLogica />}
+              {atividadeAtual === 'velha' ? <JogoDaVelha /> : atividadeAtual === 'damas' ? <Damas /> : atividadeAtual === 'associacao' ? <Associacao /> : <SequenciaLogica />}
             </section>
           )}
 
