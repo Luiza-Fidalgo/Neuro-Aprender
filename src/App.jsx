@@ -18,7 +18,7 @@ const paginas = [
 const recursos = [
   {
     titulo: 'Atividades pedagógicas',
-    texto: 'Jogos de associação de figuras e sequência lógica, com níveis ajustáveis.',
+    texto: 'Jogo da memória e sequência lógica, com níveis ajustáveis.',
     pagina: 'Atividades',
     simbolo: '✦',
     classe: 'lilas'
@@ -259,7 +259,7 @@ function App() {
               <p className="descricao">Explore dois jogos visuais com dificuldade ajustável, sem cronômetro ou penalidades. Cada atividade pode ser mediada por um profissional.</p>
               <div className="seletor-atividades" role="group" aria-label="Escolha a atividade pedagógica">
                 <button type="button" aria-pressed={atividadeAtual === 'associacao'} onClick={() => setAtividadeAtual('associacao')}>
-                  Associação de figuras
+                  Jogo da memória
                 </button>
                 <button type="button" aria-pressed={atividadeAtual === 'sequencia'} onClick={() => setAtividadeAtual('sequencia')}>
                   Sequência lógica

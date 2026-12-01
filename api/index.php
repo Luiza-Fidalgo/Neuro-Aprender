@@ -97,7 +97,7 @@ if ($path === '/records' && $method === 'POST') {
     $activity = (string) ($data['activity'] ?? '');
     $participation = (string) ($data['participation'] ?? '');
     $notes = trim((string) ($data['notes'] ?? ''));
-    $allowedActivities = ['Associação de figuras', 'Sequência lógica', 'Rotina visual', 'Outra atividade'];
+    $allowedActivities = ['Jogo da memória', 'Associação de figuras', 'Sequência lógica', 'Rotina visual', 'Outra atividade'];
     $allowedParticipation = ['Participou com autonomia', 'Participou com apoio', 'Fez uma pausa', 'Não concluiu a proposta'];
     $dt = DateTimeImmutable::createFromFormat('!Y-m-d', $date);
     if (!$profileId || !$dt || $dt->format('Y-m-d') !== $date || !in_array($activity, $allowedActivities, true) || !in_array($participation, $allowedParticipation, true) || mb_strlen($notes) > 240) {

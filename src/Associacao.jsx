@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 
 const figuras = [
   { id: 'sol', nome: 'Sol' },
@@ -46,65 +46,84 @@ function Figura({ tipo }) {
   return <svg className="figura-jogo" viewBox="0 0 64 64" aria-hidden="true" focusable="false">{desenhos[tipo]}</svg>
 }
 
+function criarBaralho(quantidade) {
+  const cartas = figuras.slice(0, quantidade).flatMap((figura) => [
+    { chave: figura.id + '-1', ...figura },
+    { chave: figura.id + '-2', ...figura }
+  ])
+
+  // Fisher-Yates: cada nova partida começa com as cartas embaralhadas.
+  for (let indice = cartas.length - 1; indice > 0; indice--) {
+    const sorteado = Math.floor(Math.random() * (indice + 1))
+    ;[cartas[indice], cartas[sorteado]] = [cartas[sorteado], cartas[indice]]
+  }
+  return cartas
+}
+
 export default function Associacao() {
   const [quantidade, setQuantidade] = useState(2)
-  const [selecionada, setSelecionada] = useState(null)
+  const [cartas, setCartas] = useState(() => criarBaralho(2))
+  const [viradas, setViradas] = useState([])
   const [encontrados, setEncontrados] = useState([])
-  const [mensagem, setMensagem] = useState('Escolha uma figura na primeira coluna.')
-
-  const disponiveis = figuras.slice(0, quantidade)
-  const opcoes = [...disponiveis].reverse()
+  const [mensagem, setMensagem] = useState('Vire duas cartas para encontrar figuras iguais.')
   const terminou = encontrados.length === quantidade
 
-  function reiniciar(novaQuantidade = quantidade) {
-    setQuantidade(novaQuantidade)
-    setSelecionada(null)
-    setEncontrados([])
-    setMensagem('Escolha uma figura na primeira coluna.')
-  }
+  useEffect(() => {
+    if (viradas.length !== 2) return
 
-  function escolherFigura(id) {
-    if (encontrados.includes(id)) return
-    setSelecionada(id)
-    setMensagem('Agora encontre a mesma figura na segunda coluna.')
-  }
+    const primeira = cartas.find((carta) => carta.chave === viradas[0])
+    const segunda = cartas.find((carta) => carta.chave === viradas[1])
+    if (!primeira || !segunda) return
 
-  function conferirPar(id) {
-    if (encontrados.includes(id)) return
-
-    if (!selecionada) {
-      setMensagem('Primeiro escolha uma figura na primeira coluna.')
+    if (primeira.id === segunda.id) {
+      setEncontrados((anteriores) => [...anteriores, primeira.id])
+      setViradas([])
+      setMensagem(
+        encontrados.length + 1 === quantidade
+          ? 'Muito bem! Todos os pares foram encontrados. Você pode jogar novamente.'
+          : 'Par encontrado! Continue no seu ritmo.'
+      )
       return
     }
 
-    if (selecionada === id) {
-      const atualizados = [...encontrados, id]
-      setEncontrados(atualizados)
-      setSelecionada(null)
-      setMensagem(
-        atualizados.length === quantidade
-          ? 'Você encontrou todos os pares! Se quiser, pode jogar novamente.'
-          : 'Par encontrado! Escolha outra figura.'
-      )
-    } else {
-      setMensagem('Ainda não é esse par. Observe as figuras e tente outra vez.')
-    }
+    setMensagem('As figuras são diferentes. Observe as duas cartas.')
+    const temporizador = window.setTimeout(() => {
+      setViradas([])
+      setMensagem('Escolha outras duas cartas para continuar.')
+    }, 1300)
+
+    // Ao trocar a quantidade ou reiniciar, o temporizador anterior é cancelado.
+    return () => window.clearTimeout(temporizador)
+  }, [viradas, cartas, quantidade])
+
+  function virarCarta(carta) {
+    if (viradas.length === 2 || encontrados.includes(carta.id) || viradas.includes(carta.chave)) return
+    setViradas((anteriores) => [...anteriores, carta.chave])
+    if (viradas.length === 0) setMensagem('Agora escolha mais uma carta.')
+  }
+
+  function reiniciar(novaQuantidade = quantidade) {
+    setQuantidade(novaQuantidade)
+    setCartas(criarBaralho(novaQuantidade))
+    setViradas([])
+    setEncontrados([])
+    setMensagem('Vire duas cartas para encontrar figuras iguais.')
   }
 
   return (
-    <section className="jogo-container" aria-labelledby="titulo-associacao">
+    <section className="jogo-container" aria-labelledby="titulo-memoria">
       <div className="jogo-cabecalho">
         <div>
           <p className="sobrelinha">Atividade 01</p>
-          <h2 id="titulo-associacao">Encontre os pares</h2>
-          <p>Toque em uma figura da esquerda e encontre a mesma imagem à direita. Não há limite de tempo.</p>
+          <h2 id="titulo-memoria">Jogo da memória</h2>
+          <p>Vire duas cartas por vez. Encontre as figuras iguais para formar os pares. Sem cronômetro e sem penalidades.</p>
         </div>
         <div className="dificuldade">
           <label htmlFor="quantidade-pares">Quantidade de pares</label>
           <select
             id="quantidade-pares"
             value={quantidade}
-            onChange={(e) => reiniciar(Number(e.target.value))}
+            onChange={(evento) => reiniciar(Number(evento.target.value))}
           >
             <option value="2">2 pares</option>
             <option value="3">3 pares</option>
@@ -115,53 +134,45 @@ export default function Associacao() {
 
       <div className="jogo-progresso">
         <span>{encontrados.length} de {quantidade} pares encontrados</span>
-        <progress value={encontrados.length} max={quantidade} aria-label="Progresso do jogo" />
+        <progress value={encontrados.length} max={quantidade} aria-label="Progresso do jogo da memória" />
       </div>
 
-      <div className="jogo-colunas">
-        <div className="jogo-coluna" role="group" aria-label="Primeira coluna: escolha uma figura">
-          <h3>1. Escolha uma figura</h3>
-          <div className="jogo-opcoes">
-            {disponiveis.map((figura) => {
-              const resolvida = encontrados.includes(figura.id)
-              return (
-                <button
-                  className={'cartao-jogo' + (selecionada === figura.id ? ' escolhido' : '') + (resolvida ? ' resolvido' : '')}
-                  type="button"
-                  key={figura.id}
-                  onClick={() => escolherFigura(figura.id)}
-                  aria-pressed={selecionada === figura.id}
-                  disabled={resolvida}
-                >
-                  <Figura tipo={figura.id} />
-                  <span>{figura.nome}</span>
-                  {resolvida && <span className="selo-par">Par encontrado</span>}
-                </button>
-              )
-            })}
-          </div>
-        </div>
-        <div className="jogo-coluna" role="group" aria-label="Segunda coluna: encontre o par">
-          <h3>2. Encontre o par</h3>
-          <div className="jogo-opcoes">
-            {opcoes.map((figura) => {
-              const resolvida = encontrados.includes(figura.id)
-              return (
-                <button
-                  className={'cartao-jogo' + (resolvida ? ' resolvido' : '')}
-                  type="button"
-                  key={figura.id}
-                  onClick={() => conferirPar(figura.id)}
-                  disabled={resolvida}
-                >
-                  <Figura tipo={figura.id} />
-                  <span>{figura.nome}</span>
-                  {resolvida && <span className="selo-par">Par encontrado</span>}
-                </button>
-              )
-            })}
-          </div>
-        </div>
+      <div className={'memoria-grade pares-' + quantidade} role="group" aria-label="Cartas do jogo da memória">
+        {cartas.map((carta, indice) => {
+          const encontrada = encontrados.includes(carta.id)
+          const aberta = encontrada || viradas.includes(carta.chave)
+          return (
+            <button
+              className={'memoria-carta' + (aberta ? ' virada' : '') + (encontrada ? ' encontrada' : '')}
+              key={carta.chave}
+              type="button"
+              onClick={() => virarCarta(carta)}
+              disabled={encontrada || viradas.length === 2}
+              aria-label={
+                encontrada
+                  ? 'Carta ' + (indice + 1) + ': ' + carta.nome + ', par encontrado'
+                  : aberta
+                    ? 'Carta ' + (indice + 1) + ': ' + carta.nome
+                    : 'Carta ' + (indice + 1) + ', virada para baixo'
+              }
+            >
+              <span className="memoria-carta-conteudo" aria-hidden="true">
+                {aberta ? (
+                  <>
+                    <Figura tipo={carta.id} />
+                    <span className="memoria-nome">{carta.nome}</span>
+                    {encontrada && <span className="memoria-marcador">✓</span>}
+                  </>
+                ) : (
+                  <span className="memoria-verso">
+                    <span className="memoria-verso-simbolo">✦</span>
+                    <span className="memoria-verso-texto">Neuro</span>
+                  </span>
+                )}
+              </span>
+            </button>
+          )
+        })}
       </div>
 
       <div className="jogo-rodape">
@@ -170,6 +181,7 @@ export default function Associacao() {
           Jogar novamente
         </button>
       </div>
+      <p className="nota-demonstracao">As cartas são embaralhadas a cada partida. Esta atividade não salva resultados individuais.</p>
     </section>
   )
 }
