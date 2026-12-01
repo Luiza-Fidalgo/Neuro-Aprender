@@ -545,3 +545,85 @@ button:disabled { opacity: .65; cursor: not-allowed; }
   .memoria-verso-simbolo { font-size: 32px; }
   .memoria-verso-texto { font-size: 10px; }
 }
+
+
+/* Jogo da velha */
+.velha-container { overflow: hidden; }
+.velha-layout {
+  display: grid;
+  grid-template-columns: minmax(230px, 480px) minmax(240px, 1fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 56px);
+  margin-top: 30px;
+}
+.velha-area-tabuleiro { min-width: 0; }
+.velha-legenda {
+  margin: 0 0 12px;
+  color: #62478a;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: .03em;
+}
+.velha-tabuleiro {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+  padding: 12px;
+  border-radius: 23px;
+  background: #f4edf9;
+  border: 1px solid #e8daf3;
+}
+.velha-casa {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  min-width: 0;
+  border: 2px solid #e7d6f6;
+  border-radius: 16px;
+  background: #fff;
+  color: #503483;
+  font-size: clamp(40px, 6vw, 74px);
+  font-weight: 800;
+  line-height: 1;
+  transition: transform .15s ease, background .15s ease, border-color .15s ease;
+}
+.velha-casa:not(:disabled):hover { transform: translateY(-2px); background: #faf5ff; border-color: #9a6ccc; }
+.velha-casa:focus-visible { outline: 3px solid #1684af; outline-offset: 3px; }
+.velha-casa:disabled { cursor: default; opacity: 1; }
+.velha-casa.marca-x { color: #7751b9; }
+.velha-casa.marca-o { color: #117d81; }
+.velha-casa.vencedora { background: #e2f6e8; border-color: #51a87d; }
+.velha-painel {
+  display: grid;
+  align-content: center;
+  gap: 18px;
+  border: 1px solid #e9e0f3;
+  border-radius: 20px;
+  background: #fcfaff;
+  padding: clamp(20px, 3vw, 32px);
+}
+.velha-painel-etiqueta {
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  font-size: 12px;
+  font-weight: 800;
+  color: #674099;
+}
+.velha-status { font-size: 20px; line-height: 1.45; font-weight: 750; color: #392163; min-height: 58px; margin: 0; }
+.velha-jogadores { display: flex; gap: 12px; flex-wrap: wrap; }
+.velha-jogadores span { display: flex; align-items: center; gap: 8px; font-weight: 700; color: #53446c; font-size: 13px; }
+.velha-jogadores strong { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 10px; font-size: 20px; }
+.velha-chip-x { color: #67439c; background: #ede4fa; }
+.velha-chip-o { color: #0b7478; background: #dff2f2; }
+.velha-painel .botao-secundario { justify-content: center; width: fit-content; }
+.velha-ajuda { margin: 0; color: #726480; font-size: 13px; line-height: 1.55; }
+@media (max-width: 900px) {
+  .velha-layout { grid-template-columns: 1fr; }
+  .velha-area-tabuleiro { max-width: 430px; width: 100%; margin: 0 auto; }
+}
+@media (max-width: 480px) {
+  .velha-tabuleiro { gap: 7px; padding: 9px; border-radius: 17px; }
+  .velha-casa { border-radius: 12px; font-size: clamp(36px, 12vw, 58px); }
+  .velha-container { padding: 18px; }
+  .velha-painel { padding: 20px; }
+}

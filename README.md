@@ -33,3 +33,11 @@ Os jogos e as rotinas funcionam no frontend. O login, os perfis e o acompanhamen
 - `vite.config.js`: cópia dos arquivos públicos de API durante o build
 
 As rotas de perfis e acompanhamento exigem autenticação. Não há cadastro público de usuários. O usuário inicial é inserido manualmente no banco durante a instalação.
+
+## Atividades disponíveis
+
+- **Jogo da velha** (primeira atividade): tabuleiro 3×3, modo contra o computador ou em dupla, identificação de vitória/empate e reinício.
+- **Jogo da memória**: 2 a 4 pares, cartas embaralhadas e sem cronômetro.
+- **Sequência lógica** e **rotina visual**: atividades interativas sem registro automático.
+
+Para executar os testes de regras do jogo da velha, use `npm test` (Node.js com suporte ao `node:test`). Os resultados das partidas não são gravados no backend.

@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import Associacao from './Associacao'
+import JogoDaVelha from './JogoDaVelha'
 import SequenciaLogica from './SequenciaLogica'
 import RotinaVisual from './RotinaVisual'
 import Perfis from './Perfis'
@@ -18,7 +19,7 @@ const paginas = [
 const recursos = [
   {
     titulo: 'Atividades pedagógicas',
-    texto: 'Jogo da memória e sequência lógica, com níveis ajustáveis.',
+    texto: 'Jogo da velha, memória e sequência lógica, com atividades no próprio ritmo.',
     pagina: 'Atividades',
     simbolo: '✦',
     classe: 'lilas'
@@ -48,7 +49,7 @@ const recursos = [
 
 function App() {
   const [paginaAtual, setPaginaAtual] = useState('Início')
-  const [atividadeAtual, setAtividadeAtual] = useState('associacao')
+  const [atividadeAtual, setAtividadeAtual] = useState('velha')
   const [perfis, setPerfis] = useState([])
   const [sessoes, setSessoes] = useState([])
   const [selecionadoId, setSelecionadoId] = useState('')
@@ -256,8 +257,11 @@ function App() {
             <section className="pagina-secao">
               <p className="sobrelinha">Atividades pedagógicas</p>
               <h1>Aprender com atividades visuais.</h1>
-              <p className="descricao">Explore dois jogos visuais com dificuldade ajustável, sem cronômetro ou penalidades. Cada atividade pode ser mediada por um profissional.</p>
+              <p className="descricao">Explore três jogos visuais sem cronômetro ou penalidades. Cada atividade pode ser mediada por um profissional.</p>
               <div className="seletor-atividades" role="group" aria-label="Escolha a atividade pedagógica">
+                <button type="button" aria-pressed={atividadeAtual === 'velha'} onClick={() => setAtividadeAtual('velha')}>
+                  Jogo da velha
+                </button>
                 <button type="button" aria-pressed={atividadeAtual === 'associacao'} onClick={() => setAtividadeAtual('associacao')}>
                   Jogo da memória
                 </button>
@@ -265,7 +269,7 @@ function App() {
                   Sequência lógica
                 </button>
               </div>
-              {atividadeAtual === 'associacao' ? <Associacao /> : <SequenciaLogica />}
+              {atividadeAtual === 'velha' ? <JogoDaVelha /> : atividadeAtual === 'associacao' ? <Associacao /> : <SequenciaLogica />}
             </section>
           )}
 
