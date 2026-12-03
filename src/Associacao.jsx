@@ -114,7 +114,7 @@ export default function Associacao() {
     <section className="jogo-container" aria-labelledby="titulo-memoria">
       <div className="jogo-cabecalho">
         <div>
-          <p className="sobrelinha">Atividade 01</p>
+          <p className="sobrelinha">Atividade 03</p>
           <h2 id="titulo-memoria">Jogo da memória</h2>
           <p>Vire duas cartas por vez. Encontre as figuras iguais para formar os pares. Sem cronômetro e sem penalidades.</p>
         </div>

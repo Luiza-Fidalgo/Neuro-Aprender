@@ -3,6 +3,7 @@ import Associacao from './Associacao'
 import JogoDaVelha from './JogoDaVelha'
 import Damas from './Damas'
 import SequenciaLogica from './SequenciaLogica'
+import CompletarPadrao from './CompletarPadrao'
 import RotinaVisual from './RotinaVisual'
 import Perfis from './Perfis'
 import Acompanhamento from './Acompanhamento'
@@ -20,7 +21,7 @@ const paginas = [
 const recursos = [
   {
     titulo: 'Atividades pedagógicas',
-    texto: 'Jogo da velha, damas, memória e sequência lógica, no próprio ritmo.',
+    texto: 'Cinco jogos: velha, damas, memória, sequência lógica e complete o padrão.',
     pagina: 'Atividades',
     simbolo: '✦',
     classe: 'lilas'
@@ -258,7 +259,7 @@ function App() {
             <section className="pagina-secao">
               <p className="sobrelinha">Atividades pedagógicas</p>
               <h1>Aprender com atividades visuais.</h1>
-              <p className="descricao">Explore quatro jogos visuais sem cronômetro ou penalidades. Cada atividade pode ser mediada por um profissional.</p>
+              <p className="descricao">Explore cinco jogos visuais sem cronômetro ou penalidades. Cada atividade pode ser mediada por um profissional.</p>
               <div className="seletor-atividades" role="group" aria-label="Escolha a atividade pedagógica">
                 <button type="button" aria-pressed={atividadeAtual === 'velha'} onClick={() => setAtividadeAtual('velha')}>
                   Jogo da velha
@@ -272,8 +273,11 @@ function App() {
                 <button type="button" aria-pressed={atividadeAtual === 'sequencia'} onClick={() => setAtividadeAtual('sequencia')}>
                   Sequência lógica
                 </button>
+                <button type="button" aria-pressed={atividadeAtual === 'padrao'} onClick={() => setAtividadeAtual('padrao')}>
+                  Complete o padrão
+                </button>
               </div>
-              {atividadeAtual === 'velha' ? <JogoDaVelha /> : atividadeAtual === 'damas' ? <Damas /> : atividadeAtual === 'associacao' ? <Associacao /> : <SequenciaLogica />}
+              {atividadeAtual === 'velha' ? <JogoDaVelha /> : atividadeAtual === 'damas' ? <Damas /> : atividadeAtual === 'associacao' ? <Associacao /> : atividadeAtual === 'sequencia' ? <SequenciaLogica /> : <CompletarPadrao />}
             </section>
           )}
 

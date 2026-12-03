@@ -671,3 +671,46 @@ button:disabled { opacity: .65; cursor: not-allowed; }
  .damas-casa.selecionada { box-shadow: inset 0 0 0 2px #ffdb79; }
  .damas-casa.destino { box-shadow: inset 0 0 0 2px #e5cc6d; }
 }
+
+
+/* Complete o padrão — cartões visuais e níveis progressivos */
+.padrao-container { overflow: hidden; }
+.padrao-container .dificuldade { min-width: min(100%, 260px); }
+.padrao-topo-desafio { display:flex; justify-content:space-between; align-items:end; gap:12px; margin-top:28px; flex-wrap:wrap; }
+.padrao-etiqueta { display:inline-block; background:#efe5fa; color:#61368f; font-size:12px; font-weight:800; border-radius:100px; padding:7px 11px; }
+.padrao-topo-desafio h3 { color:#39215e; font-size:19px; margin:10px 0 0; }
+.padrao-progresso { font-size:13px; color:#66587b; font-weight:700; }
+.padrao-barra { display:block; width:100%; height:10px; margin:15px 0 24px; }
+.padrao-cartoes { display:grid; grid-template-columns:repeat(auto-fit,minmax(82px,1fr)); gap:9px; }
+.padrao-cartao { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; min-width:0; min-height:138px; border:1px solid #e8dff1; border-radius:14px; background:#f9f7fd; padding:13px 7px; text-align:center; }
+.padrao-figura-wrap { display:grid; justify-items:center; align-content:center; gap:6px; }
+.padrao-figura { width:58px; height:58px; max-width:100%; }
+.padrao-nome { font-size:12px; font-weight:750; line-height:1.2; color:#39245a; }
+.padrao-nome small { display:block; font-size:11px; margin-top:3px; color:#756683; font-weight:500; }
+.padrao-posicao { color:#83758d; font-size:10px; font-weight:700; }
+.padrao-cartao.padrao-lacuna { border:2px dashed #8956c8; background:#f0e6fd; }
+.padrao-cartao.padrao-revelado { border-style:solid; border-color:#4eaa80; background:#eff9f1; }
+.padrao-interrogacao { color:#6b3caf; font-size:49px; font-weight:800; line-height:1; }
+.padrao-subtitulo { margin:29px 0 14px; font-size:17px; color:#39215e; }
+.padrao-opcoes { display:grid; grid-template-columns:repeat(auto-fit,minmax(135px,1fr)); gap:13px; }
+.padrao-opcao { min-height:120px; border:2px solid #dfd0f0; border-radius:17px; background:white; display:flex; justify-content:center; align-items:center; padding:12px; }
+.padrao-opcao:not(:disabled):hover { border-color:#8656bb; background:#fbf7ff; }
+.padrao-opcao:focus-visible { outline:3px solid #168ec0; outline-offset:3px; }
+.padrao-opcao.tentou { border-color:#b78b45; background:#fff9eb; }
+.padrao-opcao.acertou { border-color:#46996c; background:#eef9f1; }
+.padrao-opcao:disabled { cursor:default; opacity:1; }
+.padrao-mensagem { color:#5c4974; font-weight:650; font-size:14px; line-height:1.5; min-height:24px; margin:18px 0 0; }
+.padrao-mensagem.positiva { color:#286849; }
+.padrao-dica { color:#4c356e; background:#f4ecff; padding:14px; border-radius:11px; line-height:1.55; font-size:14px; }
+.padrao-acoes { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:18px; }
+.padrao-acoes .botao-principal:disabled { opacity:.5; cursor:not-allowed; }
+@media(max-width:650px) {
+ .padrao-cartoes { grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; }
+ .padrao-cartao { min-height:113px; padding:9px 3px; gap:4px; }
+ .padrao-figura { width:41px; height:41px; }
+ .padrao-opcoes { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+ .padrao-opcao { min-height:110px; }
+ .padrao-opcao .padrao-figura { width:56px; height:56px; }
+ .padrao-container .dificuldade { width:100%; }
+ .padrao-posicao { font-size:9px; }
+}

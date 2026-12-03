@@ -166,7 +166,7 @@ export default function SequenciaLogica() {
     <section className="sequencia-container" aria-labelledby="titulo-sequencia">
       <div className="sequencia-cabecalho">
         <div>
-          <p className="sobrelinha">Atividade 02</p>
+          <p className="sobrelinha">Atividade 04</p>
           <h2 id="titulo-sequencia">Organize a sequência</h2>
           <p>Use as setas para colocar os cartões na ordem. Não há limite de tempo.</p>
         </div>

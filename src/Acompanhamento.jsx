@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 
-const atividades = ['Jogo da velha', 'Jogo de damas', 'Jogo da memória', 'Sequência lógica', 'Rotina visual', 'Outra atividade']
+const atividades = ['Jogo da velha', 'Jogo de damas', 'Jogo da memória', 'Sequência lógica', 'Complete o padrão', 'Rotina visual', 'Outra atividade']
 const participacoes = [
   'Participou com autonomia',
   'Participou com apoio',

@@ -43,3 +43,7 @@ As rotas de perfis e acompanhamento exigem autenticação. Não há cadastro pú
 Para executar os testes de regras do jogo da velha, use `npm test` (Node.js com suporte ao `node:test`). Os resultados das partidas não são gravados no backend.
 
 - **Jogo de damas** (segunda atividade): tabuleiro iniciante 6×6 (6 peças por lado) e clássico 8×8 (12 peças por lado), em dupla ou contra computador básico. Inclui captura obrigatória, lei da maioria, capturas múltiplas, damas voadoras e coroação. Inclui empate simplificado de 40 meios-lances de damas sem capturas ou movimentos de pedras. Não contempla todas as condições especiais de empate do regulamento oficial.
+
+- **Complete o padrão** (quinta atividade): três níveis de dificuldade (fácil, médio e difícil), quatro desafios por nível, de 2 a 4 opções, dicas, resposta visual e progressão sem cronômetro. No nível difícil, as peças combinam padrões de formas e de cores. Respostas temporárias: não há armazenamento automático.
+
+Os testes de lógica do Complete o Padrão estão em `tests/padroesLogica.test.js` e podem ser executados com `npm test`.
