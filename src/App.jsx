@@ -111,6 +111,17 @@ function App() {
     }
   }
 
+  async function reiniciarDemonstracao() {
+    if (!window.confirm('Restaurar os perfis e registros fictícios de exemplo? Todas as alterações feitas nesta demonstração serão apagadas.')) return
+    api.resetDemoData()
+    setSessoes([])
+    setSelecionadoId('')
+    const resposta = await api.listProfiles()
+    setPerfis(resposta.profiles.map(normalizarPerfil))
+    setErroServidor('')
+    abrirPagina('Perfis')
+  }
+
   async function sair() {
     try { await api.logout() }
     catch (erro) {
@@ -211,7 +222,14 @@ function App() {
       <div className="area-principal">
         <header className="topo">
           <span className="topo-titulo">NeuroAprender</span>
-          <span className="topo-info">{autenticado ? <button type="button" className="botao-texto" onClick={sair}>Sair da conta</button> : 'Versão de desenvolvimento'}</span>
+          <span className="topo-info">
+            {api.MODO_DEMO ? (
+              <span className="demo-topo">
+                <span className="demo-rotulo">Modo demonstração</span>
+                <button type="button" className="botao-texto" onClick={reiniciarDemonstracao}>Restaurar exemplos</button>
+              </span>
+            ) : autenticado ? <button type="button" className="botao-texto" onClick={sair}>Sair da conta</button> : 'Versão de desenvolvimento'}
+          </span>
         </header>
 
         <main className="conteudo">
@@ -251,7 +269,7 @@ function App() {
                   </article>
                 ))}
               </section>
-              <p className="nota-inicio">O acompanhamento exige login e configuração do servidor. Durante os testes, utilize somente dados fictícios.</p>
+              <p className="nota-inicio">{api.MODO_DEMO ? 'Demonstração com dados totalmente fictícios, salvos apenas neste navegador. Não use dados pessoais reais.' : 'O acompanhamento exige login e configuração do servidor. Durante os testes, utilize somente dados fictícios.'}</p>
             </>
           )}
 
@@ -292,6 +310,7 @@ function App() {
 
           {paginaAtual === 'Perfis' && (verificando ? <div className="estado-vazio">Verificando acesso...</div> : !autenticado ? <Login onEntrar={entrar} /> : (
             <Perfis
+              modoDemo={api.MODO_DEMO}
               perfis={perfis}
               selecionadoId={selecionadoId}
               sessoes={sessoes}
@@ -303,6 +322,7 @@ function App() {
 
           {paginaAtual === 'Acompanhamento' && (verificando ? <div className="estado-vazio">Verificando acesso...</div> : !autenticado ? <Login onEntrar={entrar} /> : (
             <Acompanhamento
+              modoDemo={api.MODO_DEMO}
               perfis={perfis}
               selecionadoId={selecionadoId}
               sessoes={sessoes}

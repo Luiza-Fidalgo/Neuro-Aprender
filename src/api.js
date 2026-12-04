@@ -1,3 +1,17 @@
+import { createDemoApi } from './demoApi'
+
+// Durante a avaliação da cliente, a demonstração usa somente dados fictícios.
+// Ative a API real explicitamente com VITE_DEMO_MODE=false após a aprovação.
+export const MODO_DEMO = import.meta.env.VITE_DEMO_MODE !== 'false'
+const demo = MODO_DEMO ? createDemoApi((() => {
+  try { return window.localStorage } catch { return null }
+})()) : null
+
+export function resetDemoData() {
+  if (!MODO_DEMO) throw new Error('Reinicialização disponível apenas no modo demonstração.')
+  demo.reset()
+}
+
 let csrfToken = null
 let onUnauthorized = null
 
@@ -10,6 +24,7 @@ export function resetSession() {
 }
 
 export async function request(path, { method = 'GET', body } = {}) {
+  if (MODO_DEMO) return demo.request(path, { method, body })
   let response
   try {
     response = await fetch('/api' + path, {

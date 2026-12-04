@@ -21,7 +21,7 @@ function formatarData(data) {
   return partes.length === 3 ? partes.reverse().join('/') : data
 }
 
-export default function Acompanhamento({ perfis, selecionadoId, onSelecionar, sessoes, onAdicionar, onExcluir, onAbrirPerfis, carregando }) {
+export default function Acompanhamento({ perfis, selecionadoId, onSelecionar, sessoes, onAdicionar, onExcluir, onAbrirPerfis, carregando, modoDemo = false }) {
   const [data, setData] = useState(dataLocal)
   const [atividade, setAtividade] = useState(atividades[0])
   const [participacao, setParticipacao] = useState(participacoes[0])
@@ -59,8 +59,8 @@ export default function Acompanhamento({ perfis, selecionadoId, onSelecionar, se
       </p>
 
       <div className="alerta-privacidade" role="note">
-        <strong>Área restrita — testes</strong>
-        <p>Os registros são armazenados no servidor após autenticação. Use apenas dados fictícios até a validação de segurança e privacidade.</p>
+        <strong>{modoDemo ? 'Demonstração pedagógica — dados fictícios' : 'Área restrita — testes'}</strong>
+        <p>{modoDemo ? 'Os registros são exemplos e ficam salvos apenas neste navegador, sem servidor. Não utilize nomes ou informações reais de crianças.' : 'Os registros são armazenados no servidor após autenticação. Use apenas dados fictícios até a validação de segurança e privacidade.'}</p>
       </div>
 
       {perfis.length === 0 ? (

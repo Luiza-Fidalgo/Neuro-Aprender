@@ -11,7 +11,9 @@ npm install
 npm run dev
 ```
 
-Os jogos e as rotinas funcionam no frontend. O login, os perfis e o acompanhamento dependem da API PHP e do banco MySQL. No Vite local, sem servidor PHP, essas áreas não funcionarão; não use o modo de desenvolvimento como teste da integração de servidor.
+**Modo demonstração (padrão até aprovação da cliente):** os cinco jogos, rotinas, perfis e acompanhamento funcionam sem PHP/MySQL. Os perfis e registros são totalmente fictícios, com exemplos iniciais e armazenamento local no navegador (`localStorage`). É possível adicionar, selecionar e excluir perfis, registrar/excluir sessões e restaurar os exemplos no cabeçalho. Não utilize dados reais de crianças. O modo demonstração não possui login ou isolamento entre pessoas que compartilham o mesmo navegador; não equivale a um teste de integração do servidor.
+
+Para ativar explicitamente a API real **somente após a aprovação**, configure `VITE_DEMO_MODE=false` no ambiente de build do Vite, implante a API PHP com MySQL e siga os passos abaixo. A mudança requer uma nova compilação. O modo real não deve ser liberado para dados pessoais antes da validação de segurança e privacidade.
 
 ## Publicação na Hostinger (hospedagem PHP + MySQL)
 

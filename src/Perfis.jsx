@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 
-export default function Perfis({ perfis, selecionadoId, onAdicionar, onSelecionar, onRemover, sessoes }) {
+export default function Perfis({ perfis, selecionadoId, onAdicionar, onSelecionar, onRemover, sessoes, modoDemo = false }) {
   const [codigo, setCodigo] = useState('')
   const [aviso, setAviso] = useState('')
   const [confirmando, setConfirmando] = useState(null)
@@ -45,8 +45,8 @@ export default function Perfis({ perfis, selecionadoId, onAdicionar, onSeleciona
       </p>
 
       <div className="alerta-privacidade" role="note">
-        <strong>Acesso restrito — testes</strong>
-        <p>Os perfis ficam armazenados no banco de dados configurado no servidor. Utilize apenas dados fictícios até a validação da implantação e segurança.</p>
+        <strong>{modoDemo ? 'Demonstração com dados fictícios' : 'Acesso restrito — testes'}</strong>
+        <p>{modoDemo ? 'Estes perfis são exemplos inventados e ficam salvos somente neste navegador. Não há login nem conexão com banco de dados. Não inclua informações pessoais reais.' : 'Os perfis ficam armazenados no banco de dados configurado no servidor. Utilize apenas dados fictícios até a validação da implantação e segurança.'}</p>
       </div>
 
       <form className="formulario-cartao" onSubmit={adicionar}>
