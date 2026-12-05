@@ -41,20 +41,26 @@ export function IlustracaoBoasVindas() {
       <circle cx="313" cy="116" r="67" fill="#DBCAFF" opacity=".75"/>
       <path d="M46 229c7-15 22-16 31-8 8 7 5 18 15 20 10 2 17-5 23 5 7 14-6 23-15 25 5 9 0 23-13 26-15 4-23-9-22-19-13 2-24-9-19-22 3-8 10-12 0-27Z" fill="#2EA8FF" stroke="#1688CD" strokeWidth="4"/>
       <path d="M326 251c6-14 24-12 31-2 7-11 25-10 30 4 4 13-4 21-14 22 4 11-6 24-19 23-13 0-20-9-18-21-14 0-16-14-10-26Z" fill="url(#peca-neuro)" stroke="#E8A111" strokeWidth="4"/>
-      <path d="M166 224c-38 6-62 28-70 81h218c-6-51-27-74-66-83Z" fill="url(#blusa-neuro)" stroke="#5320AA" strokeWidth="5"/>
-      <path d="M164 245c-35 8-65-13-88-47-13-20-28-21-36-10-10 13-1 23 9 35 30 45 65 64 111 65Z" fill="#FFC4A1" stroke="#AE6E57" strokeWidth="4"/>
-      <path d="M279 253c35-21 45-44 47-69 1-14 15-20 24-12 18 17 3 58-30 93l-35 24Z" fill="#FFC4A1" stroke="#AE6E57" strokeWidth="4"/>
-      <path d="M149 242c-17 9-15 30-5 41l31 9 16-48Z" fill="#7A38E9"/>
-      <path d="M255 238c19 8 24 31 17 45l-34 10-13-46Z" fill="#7A38E9"/>
-      <path d="M185 216h45v40h-45Z" fill="#F6AB8A"/>
-      <ellipse cx="206" cy="139" rx="79" ry="92" fill="#FFC4A1" stroke="#A8664A" strokeWidth="4"/>
-      <path d="M126 140c-4-47 13-97 54-107 8-27 35-27 48-13 9-10 35-7 41 12 36-9 42 31 23 46-2 23-12 37-24 44-2-21-12-25-23-30-19 18-45 18-56 5-17 21-40 19-49 29-4 8-6 16-14 14Z" fill="#6F3825" stroke="#4B271B" strokeWidth="5"/>
-      <path d="M158 71c3-22 19-36 36-35m21-2c21 5 36 19 39 36" fill="none" stroke="#946047" strokeWidth="5" strokeLinecap="round"/>
-      <path d="M166 147q10-10 22 0M221 147q10-10 22 0" fill="none" stroke="#532C23" strokeWidth="5" strokeLinecap="round"/>
-      <circle cx="159" cy="170" r="12" fill="#F79D92" opacity=".65"/><circle cx="252" cy="170" r="12" fill="#F79D92" opacity=".65"/>
-      <path d="M179 182q27 31 52 0" fill="none" stroke="#833C35" strokeWidth="5" strokeLinecap="round"/>
-      <path d="M191 201q14 9 28 0" fill="none" stroke="#D97B73" strokeWidth="3" strokeLinecap="round"/>
-      <path d="M201 253c-14-9-21-1-21 8 0 6 5 8 10 7-6 10 2 21 12 17 4 13 21 14 24 0 14 4 22-12 13-21 11-6 5-22-8-21-4-11-20-11-23-2Z" fill="#FDF8FF" stroke="#6532C5" strokeWidth="4"/>
+      <path d="M145 145C112 67 153 28 207 28c59 0 96 42 78 121l-5 83H135Z" fill="#49302B"/>
+      <path d="M166 224c-39 5-63 33-70 81h218c-7-48-30-76-66-81Z" fill="url(#blusa-neuro)"/>
+      <path d="M151 254c-26 5-49-12-64-37l-14-24c-5-9-16-6-17 3-2 12 10 35 19 49 18 29 42 42 68 40Z" fill="#B87950" stroke="#945735" strokeWidth="2.5"/>
+      <path d="M265 254c24-6 39-25 47-49l7-23c3-10 15-9 17 1 3 12-3 34-11 51-12 28-32 46-57 51Z" fill="#B87950" stroke="#945735" strokeWidth="2.5"/>
+      <path d="M153 235q-25 8-31 42l34 12 22-44M257 235q25 8 31 42l-34 12-22-44" fill="#8143E5"/>
+      <rect x="186" y="202" width="42" height="45" rx="18" fill="#A96742"/>
+      <ellipse cx="138" cy="145" rx="13" ry="18" fill="#B87950"/>
+      <ellipse cx="276" cy="145" rx="13" ry="18" fill="#B87950"/>
+      <path d="M141 112q0-65 66-65t66 65v43c0 39-30 66-66 66s-66-27-66-66Z" fill="#BF8056"/>
+      <path d="M137 133C119 76 151 38 205 38c49 0 82 31 74 92-19-10-35-32-40-51-25 26-62 39-102 42Z" fill="#49302B"/>
+      <path d="M153 78q20-27 49-28m15 1q30 4 45 30" fill="none" stroke="#704A39" strokeWidth="5" strokeLinecap="round"/>
+      <path d="M161 132q10-6 20-1m52 0q10-5 20 1" fill="none" stroke="#59372B" strokeWidth="3" strokeLinecap="round"/>
+      <ellipse cx="172" cy="147" rx="8" ry="11" fill="#35241F"/><ellipse cx="242" cy="147" rx="8" ry="11" fill="#35241F"/>
+      <circle cx="174" cy="143" r="2.8" fill="white"/><circle cx="244" cy="143" r="2.8" fill="white"/>
+      <ellipse cx="157" cy="170" rx="11" ry="6" fill="#D78579" opacity=".65"/><ellipse cx="257" cy="170" rx="11" ry="6" fill="#D78579" opacity=".65"/>
+      <path d="M207 151q-5 12 2 13" fill="none" stroke="#995C3D" strokeWidth="2.5" strokeLinecap="round"/>
+      <path d="M190 181q17 8 34 0-17 24-34 0Z" fill="#743E35"/>
+      <path d="M194 183q13 4 26 0l-3 5h-20Z" fill="#FFF8F0"/>
+      <path d="M184 230q23 27 46 0" fill="none" stroke="#B58AFF" strokeWidth="4" strokeLinecap="round"/>
+      <path d="M207 284c-8-7-23-16-23-27 0-13 17-17 23-5 6-12 23-8 23 5 0 11-15 20-23 27Z" fill="#FDF8FF"/>
       <path d="m94 67 11-17m6 29 19-5M309 62l8-20m7 31 17-12" fill="none" stroke="#FFBF24" strokeWidth="8" strokeLinecap="round"/>
       <circle cx="66" cy="121" r="8" fill="#F472B6"/><circle cx="360" cy="153" r="9" fill="#60CF9E"/>
       <path d="m354 195 6-13 6 13 14 5-14 5-6 12-6-12-13-5Z" fill="#FFBF24"/>
