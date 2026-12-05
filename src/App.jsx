@@ -5,6 +5,7 @@ import Damas from './Damas'
 import SequenciaLogica from './SequenciaLogica'
 import CompletarPadrao from './CompletarPadrao'
 import RotinaVisual from './RotinaVisual'
+import ComunicacaoVisual from './ComunicacaoVisual'
 import Perfis from './Perfis'
 import Acompanhamento from './Acompanhamento'
 import Login from './Login'
@@ -14,6 +15,7 @@ const paginas = [
   { nome: 'Início', simbolo: '⌂' },
   { nome: 'Atividades', simbolo: '✦' },
   { nome: 'Rotinas visuais', simbolo: '▦' },
+  { nome: 'Comunicação visual', simbolo: '♡' },
   { nome: 'Perfis', simbolo: '♙' },
   { nome: 'Acompanhamento', simbolo: '▥' }
 ]
@@ -31,6 +33,13 @@ const recursos = [
     texto: 'Rotina de chegada interativa, com pausa e acompanhamento das etapas.',
     pagina: 'Rotinas visuais',
     simbolo: '▦',
+    classe: 'azul'
+  },
+  {
+    titulo: 'Comunicação visual',
+    texto: 'Cartões, emoções e mensagens com símbolos para comunicar necessidades e escolhas.',
+    pagina: 'Comunicação visual',
+    simbolo: '♡',
     classe: 'azul'
   },
   {
@@ -307,6 +316,8 @@ function App() {
               <RotinaVisual />
             </section>
           )}
+
+          {paginaAtual === 'Comunicação visual' && <ComunicacaoVisual />}
 
           {paginaAtual === 'Perfis' && (verificando ? <div className="estado-vazio">Verificando acesso...</div> : !autenticado ? <Login onEntrar={entrar} /> : (
             <Perfis

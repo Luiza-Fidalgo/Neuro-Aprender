@@ -49,3 +49,7 @@ Para executar os testes de regras do jogo da velha, use `npm test` (Node.js com 
 - **Complete o padrão** (quinta atividade): três níveis de dificuldade (fácil, médio e difícil), quatro desafios por nível, de 2 a 4 opções, dicas, resposta visual e progressão sem cronômetro. No nível difícil, as peças combinam padrões de formas e de cores. Respostas temporárias: não há armazenamento automático.
 
 Os testes de lógica do Complete o Padrão estão em `tests/padroesLogica.test.js` e podem ser executados com `npm test`.
+
+## Comunicação visual (CAA) — demonstração
+
+A seção **Comunicação visual**, acessível pelo menu lateral e pela página inicial, inclui cartões de emoções, necessidades, ações e objetos, com ícones ilustrativos, frases de exemplo e uma prancha temporária para compor mensagens. Permite adicionar cartões, desfazer o último e limpar a mensagem. Não há envio de mensagens ao servidor nem associação a perfis. Os símbolos usados são apenas exemplos para avaliação da cliente e precisam ser validados com usuários e profissionais antes do uso real; a ferramenta não infere sentimentos nem substitui intervenção individualizada em CAA.
