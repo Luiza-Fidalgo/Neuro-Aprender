@@ -38,7 +38,7 @@ const recursos = [
   },
   {
     titulo: 'Comunicação visual',
-    texto: 'Cartões, emoções e mensagens com símbolos para comunicar necessidades e escolhas.',
+    texto: 'Cartões de emoções, necessidades e dor, com seleção de partes do corpo e mensagens visuais.',
     pagina: 'Comunicação visual',
     simbolo: '♡',
     classe: 'azul'

@@ -25,3 +25,49 @@
 .cv-cartao:focus-visible { outline: 3px solid #168ac0; outline-offset: 2px; }
 .cv-emoji { font-size: 48px; line-height: 1.15; }
 @media(max-width:600px) { .cv-prancha,.cv-catalogo { padding: 17px; } .cv-grade { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; } .cv-cartao { min-height: 132px; } .cv-emoji { font-size: 39px; } .cv-prancha h2,.cv-catalogo h2 { font-size: 20px; } }
+
+
+/* Prancha CAA ampliada: comunicação de dor e localização no corpo */
+.cv-pagina { max-width: 1220px; }
+.cv-prancha,.cv-catalogo { padding: clamp(20px, 3vw, 34px); }
+.cv-dor-destaque {
+  width: 100%; min-height: 104px; padding: 17px 23px; margin: 0 0 22px;
+  display: flex; align-items: center; gap: 19px; text-align: left;
+  border-radius: 20px; border: 2px solid #bd7381; background: #fff0ec;
+  color: #6d293c; cursor: pointer; box-shadow: 0 6px 16px #6b3d5a12;
+}
+.cv-dor-destaque:hover { background: #ffe5de; }
+.cv-dor-destaque:focus-visible,.cv-naosei:focus-visible {
+  outline: 3px solid #168ac0; outline-offset: 3px;
+}
+.cv-dor-destaque strong { display: block; font-size: clamp(22px,2.3vw,29px); }
+.cv-dor-destaque small { display: block; font-size: 15px; color: #795566; margin-top: 5px; line-height: 1.4; }
+.cv-dor-emblema { font-size: 43px; flex-shrink: 0; }
+.cv-dor-seta { margin-left: auto; font-weight: 800; font-size: 28px; }
+.cv-prancha-topo h2 { margin-bottom: 4px; }
+.cv-controles button { min-height: 44px; }
+.cv-audio-aviso { font-size: 13px; color: #834728; }
+.cv-secao-dor h3 { font-size: 23px; color: #472a70; margin: 8px 0 13px; }
+.cv-corpo-grupo { border: 1px solid #e7ddeb; border-radius: 18px; padding: 17px; margin: 20px 0 0; min-width: 0; }
+.cv-corpo-grupo legend { font-size: 17px; font-weight: 800; color: #513675; padding: 0 9px; }
+.cv-grade-corpo { grid-template-columns: repeat(auto-fit, minmax(148px, 1fr)); }
+.cv-cartao-corpo { min-height: 145px; position: relative; }
+.cv-cartao-corpo.selecionado { border: 3px solid #604095; box-shadow: 0 0 0 3px #e1d1f5; }
+.cv-selecionado-indicador {
+  display: block; border-radius: 99px; padding: 4px 9px;
+  font-weight: 800; color: #fff; background: #604095; font-size: 12px;
+}
+.cv-dor-outras { display: flex; gap: 11px; flex-wrap: wrap; margin-top: 23px; }
+.cv-naosei { border: 2px solid #baa3d5; background: #f4effa; color: #492c73; border-radius: 14px; min-height: 57px; font-weight: 800; font-size: 16px; padding: 13px 17px; }
+.cv-naosei[aria-pressed="true"] { background: #5f3b93; color: #fff; border-color: #5f3b93; }
+.cv-dor-orientacao { color: #66536b; background: #f9f6fb; border-left: 3px solid #9776bc; padding: 13px 15px; margin: 22px 0 0; line-height: 1.5; font-size: 13px; }
+@media (max-width: 650px) {
+  .cv-dor-destaque { padding: 14px; gap: 11px; }
+  .cv-dor-emblema { font-size: 36px; }
+  .cv-dor-destaque small { font-size: 13px; }
+  .cv-corpo-grupo { padding: 12px; }
+  .cv-grade-corpo { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .cv-cartao-corpo { min-height: 140px; padding: 10px; }
+  .cv-controles { width: 100%; }
+  .cv-controles button { flex: 1 1 auto; }
+}

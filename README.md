@@ -65,3 +65,10 @@ O modo demonstrativo não coleta respostas nem resultados individuais. No acompa
 Esta atualização amplia **oito jogos** sem eliminar desafios existentes. O **Jogo da Memória** oferece 12 fases progressivas (2 a 8 pares, símbolos variados e embaralhamento por partida). A **Sequência Lógica** oferece 18 situações de rotina, higiene, escola, alimentação, organização e lazer, com cartões em ordem embaralhada, dicas e progressão. O **Complete o Padrão** passa a oferecer 16 fases por nível (48 no total). **Números, Alfabeto, Silabário, Vogais e Animais** possuem 15 fases em cada um dos três níveis (225 desafios). As respostas não são associadas a perfis e não há cronômetro ou punição por erros. Antes do uso em sala de recursos, recomenda-se validação pedagógica das sequências, conteúdos e imagens.
 
 As regras e os conjuntos de fases são verificados por testes automatizados com `npm test`.
+
+
+## Prancha CAA ampliada — expressão de dor e partes do corpo
+
+Na página **Comunicação visual**, o botão grande **"Estou com dor"** inicia uma mensagem e abre a categoria **Dor e corpo**. A criança pode escolher uma ou mais partes do corpo, indicar **"Não sei onde dói"** e/ou **"Preciso de ajuda"**. A frase textual é montada automaticamente com concordância das preposições (ex.: "Estou com dor na cabeça e no pé."). Há também leitura em voz alta opcional, usando a síntese de voz que estiver disponível no navegador, sem disparo automático.
+
+As opções são apresentadas em grupos (cabeça/rosto, pescoço/tronco, braços/mãos, pernas/pés), com cartões grandes e estados selecionados acessíveis por teclado e toque. A seleção e as mensagens ficam apenas no estado temporário da página: **não são salvas no navegador, banco ou enviadas ao servidor**. A função não diagnostica nem avalia a gravidade da dor. As imagens são símbolos ilustrativos provisórios e devem ser avaliadas com os profissionais do AEE e usuários de CAA antes do uso com crianças. Se a criança relatar dor, um adulto responsável deve acompanhar a situação.
