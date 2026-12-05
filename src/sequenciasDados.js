@@ -83,17 +83,17 @@ export const SITUACOES_LOGICAS = [
       {
         "id": "dentes-1",
         "nome": "Colocar pasta de dente",
-        "emoji": "🪥"
+        "emoji": "🧴"
       },
       {
         "id": "dentes-2",
         "nome": "Escovar os dentes",
-        "emoji": "🪥"
+        "emoji": "😁"
       },
       {
         "id": "dentes-3",
         "nome": "Enxaguar a boca e guardar",
-        "emoji": "🪥"
+        "emoji": "💧"
       }
     ]
   },
@@ -106,17 +106,17 @@ export const SITUACOES_LOGICAS = [
       {
         "id": "mochila-0",
         "nome": "Conferir o material necessário",
-        "emoji": "🎒"
+        "emoji": "📋"
       },
       {
         "id": "mochila-1",
         "nome": "Separar cadernos e livros",
-        "emoji": "🎒"
+        "emoji": "📒"
       },
       {
         "id": "mochila-2",
         "nome": "Guardar o estojo e os cadernos",
-        "emoji": "🎒"
+        "emoji": "✏️"
       },
       {
         "id": "mochila-3",
@@ -134,12 +134,12 @@ export const SITUACOES_LOGICAS = [
       {
         "id": "desenho-0",
         "nome": "Pegar o papel",
-        "emoji": "🎨"
+        "emoji": "📄"
       },
       {
         "id": "desenho-1",
         "nome": "Escolher os lápis",
-        "emoji": "🎨"
+        "emoji": "🖍️"
       },
       {
         "id": "desenho-2",
@@ -149,7 +149,7 @@ export const SITUACOES_LOGICAS = [
       {
         "id": "desenho-3",
         "nome": "Guardar os materiais",
-        "emoji": "🎨"
+        "emoji": "🧺"
       }
     ]
   },
@@ -167,12 +167,12 @@ export const SITUACOES_LOGICAS = [
       {
         "id": "livro-1",
         "nome": "Abrir o livro",
-        "emoji": "📚"
+        "emoji": "📖"
       },
       {
         "id": "livro-2",
         "nome": "Ler ou observar as imagens",
-        "emoji": "📚"
+        "emoji": "👀"
       },
       {
         "id": "livro-3",
@@ -195,12 +195,12 @@ export const SITUACOES_LOGICAS = [
       {
         "id": "brinquedos-1",
         "nome": "Separar brinquedos por tipo",
-        "emoji": "🧸"
+        "emoji": "🧩"
       },
       {
         "id": "brinquedos-2",
         "nome": "Colocar os brinquedos na caixa",
-        "emoji": "🧸"
+        "emoji": "📦"
       }
     ]
   },
@@ -213,7 +213,7 @@ export const SITUACOES_LOGICAS = [
       {
         "id": "lancheira-0",
         "nome": "Higienizar as frutas",
-        "emoji": "🍎"
+        "emoji": "🚰"
       },
       {
         "id": "lancheira-1",
@@ -223,12 +223,12 @@ export const SITUACOES_LOGICAS = [
       {
         "id": "lancheira-2",
         "nome": "Guardar os alimentos na lancheira",
-        "emoji": "🍎"
+        "emoji": "🥪"
       },
       {
         "id": "lancheira-3",
         "nome": "Fechar a lancheira",
-        "emoji": "🍎"
+        "emoji": "🧺"
       }
     ]
   },
@@ -241,22 +241,22 @@ export const SITUACOES_LOGICAS = [
       {
         "id": "pintura-0",
         "nome": "Escolher um desenho",
-        "emoji": "🖌️"
+        "emoji": "🖼️"
       },
       {
         "id": "pintura-1",
         "nome": "Separar as tintas ou lápis",
-        "emoji": "🖌️"
+        "emoji": "🎨"
       },
       {
         "id": "pintura-2",
         "nome": "Colorir o desenho",
-        "emoji": "🖌️"
+        "emoji": "🖍️"
       },
       {
         "id": "pintura-3",
         "nome": "Guardar os materiais",
-        "emoji": "🖌️"
+        "emoji": "🧺"
       }
     ]
   },
@@ -269,12 +269,12 @@ export const SITUACOES_LOGICAS = [
       {
         "id": "animal-0",
         "nome": "Separar a ração adequada",
-        "emoji": "🐶"
+        "emoji": "🐕"
       },
       {
         "id": "animal-1",
         "nome": "Colocar a ração no recipiente",
-        "emoji": "🐶"
+        "emoji": "🥣"
       },
       {
         "id": "animal-2",
@@ -284,7 +284,7 @@ export const SITUACOES_LOGICAS = [
       {
         "id": "animal-3",
         "nome": "Guardar a ração",
-        "emoji": "🐶"
+        "emoji": "📦"
       }
     ]
   },
@@ -302,17 +302,17 @@ export const SITUACOES_LOGICAS = [
       {
         "id": "fruta-1",
         "nome": "Lavar a fruta quando adequado",
-        "emoji": "🍌"
+        "emoji": "🚰"
       },
       {
         "id": "fruta-2",
         "nome": "Preparar com ajuda se necessário",
-        "emoji": "🍌"
+        "emoji": "🍽️"
       },
       {
         "id": "fruta-3",
         "nome": "Comer a fruta",
-        "emoji": "🍌"
+        "emoji": "😋"
       }
     ]
   },
@@ -325,7 +325,7 @@ export const SITUACOES_LOGICAS = [
       {
         "id": "horta-0",
         "nome": "Preparar a terra",
-        "emoji": "🌱"
+        "emoji": "🪴"
       },
       {
         "id": "horta-1",
@@ -335,17 +335,17 @@ export const SITUACOES_LOGICAS = [
       {
         "id": "horta-2",
         "nome": "Cobrir com terra",
-        "emoji": "🌱"
+        "emoji": "🧑‍🌾"
       },
       {
         "id": "horta-3",
         "nome": "Regar com cuidado",
-        "emoji": "🌱"
+        "emoji": "💧"
       },
       {
         "id": "horta-4",
         "nome": "Observar o crescimento",
-        "emoji": "🌱"
+        "emoji": "🌻"
       }
     ]
   },
@@ -358,27 +358,27 @@ export const SITUACOES_LOGICAS = [
       {
         "id": "escola-0",
         "nome": "Ouvir ou ler a proposta",
-        "emoji": "📒"
+        "emoji": "👂"
       },
       {
         "id": "escola-1",
         "nome": "Separar os materiais",
-        "emoji": "📒"
+        "emoji": "📚"
       },
       {
         "id": "escola-2",
         "nome": "Realizar a atividade",
-        "emoji": "📒"
+        "emoji": "✏️"
       },
       {
         "id": "escola-3",
         "nome": "Conferir o que fez",
-        "emoji": "📒"
+        "emoji": "✅"
       },
       {
         "id": "escola-4",
         "nome": "Guardar os materiais",
-        "emoji": "📒"
+        "emoji": "🎒"
       }
     ]
   },
@@ -391,17 +391,17 @@ export const SITUACOES_LOGICAS = [
       {
         "id": "sono-0",
         "nome": "Guardar os brinquedos",
-        "emoji": "🌙"
+        "emoji": "🧸"
       },
       {
         "id": "sono-1",
         "nome": "Vestir o pijama",
-        "emoji": "🌙"
+        "emoji": "👕"
       },
       {
         "id": "sono-2",
         "nome": "Escovar os dentes",
-        "emoji": "🌙"
+        "emoji": "🪥"
       },
       {
         "id": "sono-3",
@@ -411,7 +411,7 @@ export const SITUACOES_LOGICAS = [
       {
         "id": "sono-4",
         "nome": "Deitar para descansar",
-        "emoji": "🌙"
+        "emoji": "🛏️"
       }
     ]
   },
@@ -424,17 +424,17 @@ export const SITUACOES_LOGICAS = [
       {
         "id": "sanduiche-0",
         "nome": "Lavar as mãos",
-        "emoji": "🥪"
+        "emoji": "🧼"
       },
       {
         "id": "sanduiche-1",
         "nome": "Separar o pão e os ingredientes",
-        "emoji": "🥪"
+        "emoji": "🍞"
       },
       {
         "id": "sanduiche-2",
         "nome": "Colocar o recheio com ajuda",
-        "emoji": "🥪"
+        "emoji": "🧀"
       },
       {
         "id": "sanduiche-3",
@@ -444,7 +444,7 @@ export const SITUACOES_LOGICAS = [
       {
         "id": "sanduiche-4",
         "nome": "Guardar o que sobrou",
-        "emoji": "🥪"
+        "emoji": "🧊"
       }
     ]
   },
@@ -457,32 +457,32 @@ export const SITUACOES_LOGICAS = [
       {
         "id": "parque-0",
         "nome": "Escolher roupas adequadas",
-        "emoji": "🌳"
+        "emoji": "👕"
       },
       {
         "id": "parque-1",
         "nome": "Calçar os sapatos",
-        "emoji": "🌳"
+        "emoji": "👟"
       },
       {
         "id": "parque-2",
         "nome": "Pegar a garrafa de água",
-        "emoji": "🌳"
+        "emoji": "💧"
       },
       {
         "id": "parque-3",
         "nome": "Sair acompanhado",
-        "emoji": "🌳"
+        "emoji": "🚶"
       },
       {
         "id": "parque-4",
         "nome": "Brincar no parque",
-        "emoji": "🌳"
+        "emoji": "🛝"
       },
       {
         "id": "parque-5",
         "nome": "Voltar para casa",
-        "emoji": "🌳"
+        "emoji": "🏠"
       }
     ]
   },
@@ -495,17 +495,17 @@ export const SITUACOES_LOGICAS = [
       {
         "id": "pausa-0",
         "nome": "Perceber que preciso parar",
-        "emoji": "💜"
+        "emoji": "🧠"
       },
       {
         "id": "pausa-1",
         "nome": "Pedir ou indicar uma pausa",
-        "emoji": "💜"
+        "emoji": "🙋"
       },
       {
         "id": "pausa-2",
         "nome": "Ir a um lugar tranquilo se quiser",
-        "emoji": "💜"
+        "emoji": "🪑"
       },
       {
         "id": "pausa-3",

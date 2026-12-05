@@ -7,11 +7,11 @@ test('cinco jogos e três níveis por jogo', () => {
   assert.deepEqual(NIVEIS_APRENDIZAGEM.map(item => item.id), ['facil', 'medio', 'dificil'])
 })
 
-test('todos os 75 desafios possuem respostas únicas, opções e dicas', () => {
+test('todos os 225 desafios possuem respostas únicas, opções e dicas', () => {
   let contagem = 0
   for (const [tipo, jogo] of Object.entries(JOGOS_APRENDIZAGEM)) {
     for (const nivel of NIVEIS_APRENDIZAGEM.map(item => item.id)) {
-      assert.equal(jogo.niveis[nivel].length, 5, tipo + ':' + nivel)
+      assert.equal(jogo.niveis[nivel].length, 15, tipo + ':' + nivel)
       for (const indice of jogo.niveis[nivel].keys()) {
         contagem++
         const desafio = buscarDesafio(tipo, nivel, indice)
@@ -22,7 +22,7 @@ test('todos os 75 desafios possuem respostas únicas, opções e dicas', () => {
       }
     }
   }
-  assert.equal(contagem, 75)
+  assert.equal(contagem, 225)
 })
 
 test('alternativas mudam de posição sem alterar a resposta', () => {

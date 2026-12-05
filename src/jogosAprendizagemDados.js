@@ -586,14 +586,14 @@ export const JOGOS_APRENDIZAGEM = {
         },
         {
           "pergunta": "Qual letra inicia a palavra?",
-          "ilustracao": "🔪 FACA",
+          "ilustracao": "🦭 FOCA",
           "resposta": "F",
           "alternativas": [
             "F",
             "V",
             "P"
           ],
-          "dica": "A palavra FACA começa com F."
+          "dica": "A palavra FOCA começa com F."
         },
         {
           "pergunta": "Qual letra inicia a palavra?",

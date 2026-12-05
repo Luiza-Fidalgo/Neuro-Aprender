@@ -39,14 +39,14 @@ As rotas de perfis e acompanhamento exigem autenticação. Não há cadastro pú
 ## Atividades disponíveis
 
 - **Jogo da velha** (primeira atividade): tabuleiro 3×3, modo contra o computador ou em dupla, identificação de vitória/empate e reinício.
-- **Jogo da memória**: 2 a 4 pares, cartas embaralhadas e sem cronômetro.
-- **Sequência lógica** e **rotina visual**: atividades interativas sem registro automático.
+- **Jogo da memória**: 12 fases com 2 a 8 pares, cartas embaralhadas e sem cronômetro.
+- **Sequência lógica**: 18 fases com situações do cotidiano; **rotina visual**: atividade interativa sem registro automático.
 
 Para executar os testes de regras do jogo da velha, use `npm test` (Node.js com suporte ao `node:test`). Os resultados das partidas não são gravados no backend.
 
 - **Jogo de damas** (segunda atividade): tabuleiro iniciante 6×6 (6 peças por lado) e clássico 8×8 (12 peças por lado), em dupla ou contra computador básico. Inclui captura obrigatória, lei da maioria, capturas múltiplas, damas voadoras e coroação. Inclui empate simplificado de 40 meios-lances de damas sem capturas ou movimentos de pedras. Não contempla todas as condições especiais de empate do regulamento oficial.
 
-- **Complete o padrão** (quinta atividade): três níveis de dificuldade (fácil, médio e difícil), quatro desafios por nível, de 2 a 4 opções, dicas, resposta visual e progressão sem cronômetro. No nível difícil, as peças combinam padrões de formas e de cores. Respostas temporárias: não há armazenamento automático.
+- **Complete o padrão** (quinta atividade): três níveis de dificuldade (fácil, médio e difícil), 16 desafios por nível, de 2 a 4 opções, dicas, resposta visual e progressão sem cronômetro. No nível difícil, as peças combinam padrões de formas e de cores. Respostas temporárias: não há armazenamento automático.
 
 Os testes de lógica do Complete o Padrão estão em `tests/padroesLogica.test.js` e podem ser executados com `npm test`.
 
@@ -56,7 +56,7 @@ A seção **Comunicação visual**, acessível pelo menu lateral e pela página 
 
 ## Novos jogos de alfabetização e descobertas
 
-Os jogos **Números, Alfabeto, Silabário, Vogais e Animais** foram integrados à página `Atividades`. Cada um contém três níveis (fácil, médio e difícil), com cinco desafios por nível: **75 desafios no total**. Há imagens/ícones ilustrativos, alternativas acessíveis por teclado/toque, dicas, feedback acolhedor e progressão sem cronômetro nem penalidades. As opções são reordenadas entre desafios. Os conteúdos usam palavras e convenções do português brasileiro; devem ser revisados com a professora antes do uso pedagógico real.
+Os jogos **Números, Alfabeto, Silabário, Vogais e Animais** foram integrados à página `Atividades`. Cada um contém três níveis (fácil, médio e difícil), com quinze desafios por nível: **225 desafios no total**. Há imagens/ícones ilustrativos, alternativas acessíveis por teclado/toque, dicas, feedback acolhedor e progressão sem cronômetro nem penalidades. As opções são reordenadas entre desafios. Os conteúdos usam palavras e convenções do português brasileiro; devem ser revisados com a professora antes do uso pedagógico real.
 
 O modo demonstrativo não coleta respostas nem resultados individuais. No acompanhamento, os novos jogos estão disponíveis como atividades para registros fictícios. A lógica e a consistência do banco de desafios estão cobertas por `tests/jogosAprendizagem.test.js`; execute `npm test`.
 
