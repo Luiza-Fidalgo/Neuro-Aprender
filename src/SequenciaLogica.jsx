@@ -1,43 +1,7 @@
 import React, { useState } from 'react'
+import { SITUACOES_LOGICAS as situacoes, embaralharEtapas } from './sequenciasDados'
 
-const situacoes = [
-  {
-    id: 'lanche',
-    titulo: 'Antes do lanche',
-    descricao: 'O que vem primeiro?',
-    dica: 'Pense no que fazemos para cuidar da higiene antes de comer.',
-    etapas: [
-      { id: 'lavar', nome: 'Lavar as mãos', figura: 'lavar' },
-      { id: 'lanchar', nome: 'Fazer o lanche', figura: 'lanchar' }
-    ],
-    mistura: ['lanchar', 'lavar']
-  },
-  {
-    id: 'planta',
-    titulo: 'Cuidar de uma planta',
-    descricao: 'Coloque as ações na ordem em que acontecem.',
-    dica: 'A semente vem antes da planta crescer.',
-    etapas: [
-      { id: 'semente', nome: 'Colocar a semente', figura: 'semente' },
-      { id: 'regar', nome: 'Regar a terra', figura: 'regar' },
-      { id: 'crescer', nome: 'A planta cresce', figura: 'crescer' }
-    ],
-    mistura: ['regar', 'crescer', 'semente']
-  },
-  {
-    id: 'higiene',
-    titulo: 'Lavar as mãos',
-    descricao: 'Organize as etapas para lavar e secar as mãos.',
-    dica: 'Primeiro molhamos as mãos. A toalha fica para o final.',
-    etapas: [
-      { id: 'molhar', nome: 'Molhar as mãos', figura: 'molhar' },
-      { id: 'sabonete', nome: 'Passar sabonete', figura: 'sabonete' },
-      { id: 'enxaguar', nome: 'Enxaguar', figura: 'enxaguar' },
-      { id: 'secar', nome: 'Secar as mãos', figura: 'secar' }
-    ],
-    mistura: ['enxaguar', 'molhar', 'secar', 'sabonete']
-  }
-]
+
 
 function Ilustracao({ tipo }) {
   const desenhos = {
@@ -121,17 +85,19 @@ function Ilustracao({ tipo }) {
 
 export default function SequenciaLogica() {
   const [situacaoId, setSituacaoId] = useState('lanche')
-  const [ordem, setOrdem] = useState([...situacoes[0].mistura])
+  const [ordem, setOrdem] = useState(() => embaralharEtapas(situacoes[0]))
   const [mensagem, setMensagem] = useState('Organize os cartões e depois confira a sequência.')
   const [concluida, setConcluida] = useState(false)
   const [mostrarDica, setMostrarDica] = useState(false)
 
   const situacao = situacoes.find((item) => item.id === situacaoId)
+  const indiceSituacao = situacoes.findIndex(item => item.id === situacaoId)
+  const ultimaFase = indiceSituacao === situacoes.length - 1
 
   function carregarSituacao(id) {
     const nova = situacoes.find((item) => item.id === id)
     setSituacaoId(id)
-    setOrdem([...nova.mistura])
+    setOrdem(embaralharEtapas(nova))
     setMensagem('Organize os cartões e depois confira a sequência.')
     setConcluida(false)
     setMostrarDica(false)
@@ -187,6 +153,7 @@ export default function SequenciaLogica() {
       </div>
 
       <div className="sequencia-contexto">
+        <span className="sequencia-fase">Fase {indiceSituacao + 1} de {situacoes.length}</span>
         <h3>{situacao.titulo}</h3>
         <p>{situacao.descricao}</p>
       </div>
@@ -195,7 +162,7 @@ export default function SequenciaLogica() {
         {ordemAtual.map((etapa, indice) => (
           <li className="sequencia-item" key={etapa.id}>
             <span className="sequencia-posicao" aria-label={'Posição ' + (indice + 1)}>{indice + 1}</span>
-            <Ilustracao tipo={etapa.figura} />
+            {etapa.figura ? <Ilustracao tipo={etapa.figura} /> : <span className="sequencia-ilustracao sequencia-emoji" role="img" aria-label={'Ilustração de ' + etapa.nome}>{etapa.emoji}</span>}
             <strong>{etapa.nome}</strong>
             <div className="sequencia-controles">
               <button
@@ -222,6 +189,9 @@ export default function SequenciaLogica() {
       <div className="sequencia-acoes">
         <button className="botao-principal" type="button" onClick={conferir}>Conferir sequência</button>
         <button className="botao-secundario" type="button" onClick={() => carregarSituacao(situacaoId)}>Recomeçar</button>
+        {concluida && <button className="botao-principal" type="button" onClick={() => carregarSituacao(ultimaFase ? situacoes[0].id : situacoes[indiceSituacao + 1].id)}>
+          {ultimaFase ? 'Voltar à primeira fase' : 'Próxima fase →'}
+        </button>}
         <button className="botao-texto" type="button" onClick={() => setMostrarDica((visivel) => !visivel)}>
           {mostrarDica ? 'Ocultar dica' : 'Ver dica'}
         </button>
@@ -229,7 +199,7 @@ export default function SequenciaLogica() {
 
       {mostrarDica && <p className="sequencia-dica">{situacao.dica}</p>}
       <p className={'sequencia-mensagem' + (concluida ? ' completa' : '')} role="status" aria-live="polite">{mensagem}</p>
-      <p className="nota-demonstracao">Atividade demonstrativa: a sequência não fica guardada ao sair da página.</p>
+      <p className="nota-demonstracao">São 18 situações diferentes, incluindo escola, higiene, alimentação, lazer e organização. O jogo não guarda respostas ao sair da página.</p>
     </section>
   )
 }

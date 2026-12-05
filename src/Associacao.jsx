@@ -1,10 +1,17 @@
 import React, { useEffect, useState } from 'react'
+import { FASES_MEMORIA, figurasDaFase } from './memoriaFases'
 
 const figuras = [
   { id: 'sol', nome: 'Sol' },
   { id: 'casa', nome: 'Casa' },
   { id: 'maca', nome: 'Maçã' },
-  { id: 'flor', nome: 'Flor' }
+  { id: 'flor', nome: 'Flor' },
+  { id: 'borboleta', nome: 'Borboleta', emoji: '🦋' },
+  { id: 'estrela', nome: 'Estrela', emoji: '⭐' },
+  { id: 'gato', nome: 'Gato', emoji: '🐱' },
+  { id: 'bola', nome: 'Bola', emoji: '⚽' },
+  { id: 'arvore', nome: 'Árvore', emoji: '🌳' },
+  { id: 'pato', nome: 'Pato', emoji: '🦆' }
 ]
 
 function Figura({ tipo }) {
@@ -43,11 +50,12 @@ function Figura({ tipo }) {
     )
   }
 
+  if (!desenhos[tipo]) return <span className="memoria-emoji" aria-hidden="true">{figuras.find(figura => figura.id === tipo)?.emoji || '✨'}</span>
   return <svg className="figura-jogo" viewBox="0 0 64 64" aria-hidden="true" focusable="false">{desenhos[tipo]}</svg>
 }
 
-function criarBaralho(quantidade) {
-  const cartas = figuras.slice(0, quantidade).flatMap((figura) => [
+function criarBaralho(fase) {
+  const cartas = figurasDaFase(figuras, fase).flatMap((figura) => [
     { chave: figura.id + '-1', ...figura },
     { chave: figura.id + '-2', ...figura }
   ])
@@ -61,8 +69,9 @@ function criarBaralho(quantidade) {
 }
 
 export default function Associacao() {
-  const [quantidade, setQuantidade] = useState(2)
-  const [cartas, setCartas] = useState(() => criarBaralho(2))
+  const [fase, setFase] = useState(0)
+  const quantidade = FASES_MEMORIA[fase]
+  const [cartas, setCartas] = useState(() => criarBaralho(0))
   const [viradas, setViradas] = useState([])
   const [encontrados, setEncontrados] = useState([])
   const [mensagem, setMensagem] = useState('Vire duas cartas para encontrar figuras iguais.')
@@ -102,9 +111,9 @@ export default function Associacao() {
     if (viradas.length === 0) setMensagem('Agora escolha mais uma carta.')
   }
 
-  function reiniciar(novaQuantidade = quantidade) {
-    setQuantidade(novaQuantidade)
-    setCartas(criarBaralho(novaQuantidade))
+  function reiniciar(novaFase = fase) {
+    setFase(novaFase)
+    setCartas(criarBaralho(novaFase))
     setViradas([])
     setEncontrados([])
     setMensagem('Vire duas cartas para encontrar figuras iguais.')
@@ -119,25 +128,21 @@ export default function Associacao() {
           <p>Vire duas cartas por vez. Encontre as figuras iguais para formar os pares. Sem cronômetro e sem penalidades.</p>
         </div>
         <div className="dificuldade">
-          <label htmlFor="quantidade-pares">Quantidade de pares</label>
-          <select
-            id="quantidade-pares"
-            value={quantidade}
-            onChange={(evento) => reiniciar(Number(evento.target.value))}
-          >
-            <option value="2">2 pares</option>
-            <option value="3">3 pares</option>
-            <option value="4">4 pares</option>
+          <label htmlFor="fase-memoria">Escolha a fase</label>
+          <select id="fase-memoria" value={fase} onChange={(evento) => reiniciar(Number(evento.target.value))}>
+            {FASES_MEMORIA.map((pares, indice) => (
+              <option key={indice} value={indice}>Fase {indice + 1} — {pares} pares</option>
+            ))}
           </select>
         </div>
       </div>
 
       <div className="jogo-progresso">
-        <span>{encontrados.length} de {quantidade} pares encontrados</span>
+        <span>Fase {fase + 1} de {FASES_MEMORIA.length} · {encontrados.length} de {quantidade} pares encontrados</span>
         <progress value={encontrados.length} max={quantidade} aria-label="Progresso do jogo da memória" />
       </div>
 
-      <div className={'memoria-grade pares-' + quantidade} role="group" aria-label="Cartas do jogo da memória">
+      <div className="memoria-grade memoria-grade-expandida" role="group" aria-label="Cartas do jogo da memória">
         {cartas.map((carta, indice) => {
           const encontrada = encontrados.includes(carta.id)
           const aberta = encontrada || viradas.includes(carta.chave)
@@ -177,11 +182,17 @@ export default function Associacao() {
 
       <div className="jogo-rodape">
         <p className={'mensagem-jogo' + (terminou ? ' concluido' : '')} role="status" aria-live="polite">{mensagem}</p>
-        <button className="botao-secundario" type="button" onClick={() => reiniciar()}>
-          Jogar novamente
-        </button>
+        <div className="memoria-acoes">
+          <button className="botao-secundario" type="button" onClick={() => reiniciar()}>Jogar novamente</button>
+          {terminou && fase < FASES_MEMORIA.length - 1 && (
+            <button className="botao-principal" type="button" onClick={() => reiniciar(fase + 1)}>Próxima fase →</button>
+          )}
+          {terminou && fase === FASES_MEMORIA.length - 1 && (
+            <button className="botao-principal" type="button" onClick={() => reiniciar(0)}>Voltar à primeira fase</button>
+          )}
+        </div>
       </div>
-      <p className="nota-demonstracao">As cartas são embaralhadas a cada partida. Esta atividade não salva resultados individuais.</p>
+      <p className="nota-demonstracao">São 12 fases com aumento progressivo de pares. As cartas são embaralhadas a cada partida, sem guardar resultados individuais.</p>
     </section>
   )
 }
