@@ -4,6 +4,7 @@ import JogoDaVelha from './JogoDaVelha'
 import Damas from './Damas'
 import SequenciaLogica from './SequenciaLogica'
 import CompletarPadrao from './CompletarPadrao'
+import JogosAprendizagem from './JogosAprendizagem'
 import RotinaVisual from './RotinaVisual'
 import ComunicacaoVisual from './ComunicacaoVisual'
 import Perfis from './Perfis'
@@ -23,7 +24,7 @@ const paginas = [
 const recursos = [
   {
     titulo: 'Atividades pedagógicas',
-    texto: 'Cinco jogos: velha, damas, memória, sequência lógica e complete o padrão.',
+    texto: 'Dez jogos pedagógicos com níveis e atividades visuais, incluindo números, letras e animais.',
     pagina: 'Atividades',
     simbolo: '✦',
     classe: 'lilas'
@@ -286,8 +287,9 @@ function App() {
             <section className="pagina-secao">
               <p className="sobrelinha">Atividades pedagógicas</p>
               <h1>Aprender com atividades visuais.</h1>
-              <p className="descricao">Explore cinco jogos visuais sem cronômetro ou penalidades. Cada atividade pode ser mediada por um profissional.</p>
-              <div className="seletor-atividades" role="group" aria-label="Escolha a atividade pedagógica">
+              <p className="descricao">Explore dez jogos visuais, com atividades de raciocínio, alfabetização e descoberta, sem cronômetro ou penalidades. Cada atividade pode ser mediada por um profissional.</p>
+              <p className="atividades-grupo-titulo">Raciocínio e sequências</p>
+              <div className="seletor-atividades" role="group" aria-label="Jogos de raciocínio e sequências">
                 <button type="button" aria-pressed={atividadeAtual === 'velha'} onClick={() => setAtividadeAtual('velha')}>
                   Jogo da velha
                 </button>
@@ -304,7 +306,26 @@ function App() {
                   Complete o padrão
                 </button>
               </div>
-              {atividadeAtual === 'velha' ? <JogoDaVelha /> : atividadeAtual === 'damas' ? <Damas /> : atividadeAtual === 'associacao' ? <Associacao /> : atividadeAtual === 'sequencia' ? <SequenciaLogica /> : <CompletarPadrao />}
+              <p className="atividades-grupo-titulo">Alfabetização e descobertas</p>
+              <div className="seletor-atividades" role="group" aria-label="Jogos de alfabetização e descobertas">
+                {[
+                  { id: 'numeros', nome: '🔢 Números' },
+                  { id: 'alfabeto', nome: '🔤 Alfabeto' },
+                  { id: 'silabario', nome: '🗣️ Silabário' },
+                  { id: 'vogais', nome: '🅰️ Vogais' },
+                  { id: 'animais', nome: '🐾 Animais' }
+                ].map(jogo => (
+                  <button type="button" key={jogo.id} aria-pressed={atividadeAtual === jogo.id}
+                    onClick={() => setAtividadeAtual(jogo.id)}>{jogo.nome}</button>
+                ))}
+              </div>
+              {['numeros', 'alfabeto', 'silabario', 'vogais', 'animais'].includes(atividadeAtual)
+                ? <JogosAprendizagem key={atividadeAtual} tipo={atividadeAtual} />
+                : atividadeAtual === 'velha' ? <JogoDaVelha />
+                : atividadeAtual === 'damas' ? <Damas />
+                : atividadeAtual === 'associacao' ? <Associacao />
+                : atividadeAtual === 'sequencia' ? <SequenciaLogica />
+                : <CompletarPadrao />}
             </section>
           )}
 

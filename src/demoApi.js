@@ -4,7 +4,8 @@ export const DEMO_STORAGE_KEY = 'neuroaprender-demo-v1'
 
 const ATIVIDADES = [
   'Jogo da velha', 'Jogo de damas', 'Jogo da memória',
-  'Sequência lógica', 'Complete o padrão', 'Rotina visual', 'Outra atividade'
+  'Sequência lógica', 'Complete o padrão', 'Jogo dos números', 'Jogo do alfabeto',
+  'Jogo do silabário', 'Jogo das vogais', 'Jogo dos animais', 'Rotina visual', 'Outra atividade'
 ]
 const PARTICIPACOES = [
   'Participou com autonomia', 'Participou com apoio',

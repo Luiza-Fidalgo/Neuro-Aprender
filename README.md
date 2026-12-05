@@ -53,3 +53,9 @@ Os testes de lógica do Complete o Padrão estão em `tests/padroesLogica.test.j
 ## Comunicação visual (CAA) — demonstração
 
 A seção **Comunicação visual**, acessível pelo menu lateral e pela página inicial, inclui cartões de emoções, necessidades, ações e objetos, com ícones ilustrativos, frases de exemplo e uma prancha temporária para compor mensagens. Permite adicionar cartões, desfazer o último e limpar a mensagem. Não há envio de mensagens ao servidor nem associação a perfis. Os símbolos usados são apenas exemplos para avaliação da cliente e precisam ser validados com usuários e profissionais antes do uso real; a ferramenta não infere sentimentos nem substitui intervenção individualizada em CAA.
+
+## Novos jogos de alfabetização e descobertas
+
+Os jogos **Números, Alfabeto, Silabário, Vogais e Animais** foram integrados à página `Atividades`. Cada um contém três níveis (fácil, médio e difícil), com cinco desafios por nível: **75 desafios no total**. Há imagens/ícones ilustrativos, alternativas acessíveis por teclado/toque, dicas, feedback acolhedor e progressão sem cronômetro nem penalidades. As opções são reordenadas entre desafios. Os conteúdos usam palavras e convenções do português brasileiro; devem ser revisados com a professora antes do uso pedagógico real.
+
+O modo demonstrativo não coleta respostas nem resultados individuais. No acompanhamento, os novos jogos estão disponíveis como atividades para registros fictícios. A lógica e a consistência do banco de desafios estão cobertas por `tests/jogosAprendizagem.test.js`; execute `npm test`.
