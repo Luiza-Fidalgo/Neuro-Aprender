@@ -11,6 +11,7 @@ import Perfis from './Perfis'
 import Acompanhamento from './Acompanhamento'
 import Login from './Login'
 import * as api from './api'
+import { LogoCerebro, IconeMenu, IlustracaoBoasVindas } from './IdentidadeNeuro'
 
 const paginas = [
   { nome: 'Início', simbolo: '⌂' },
@@ -27,14 +28,14 @@ const recursos = [
     texto: 'Dez jogos pedagógicos com níveis e atividades visuais, incluindo números, letras e animais.',
     pagina: 'Atividades',
     simbolo: '✦',
-    classe: 'lilas'
+    classe: 'amarelo'
   },
   {
     titulo: 'Rotinas visuais',
     texto: 'Rotina de chegada interativa, com pausa e acompanhamento das etapas.',
     pagina: 'Rotinas visuais',
     simbolo: '▦',
-    classe: 'azul'
+    classe: 'lilas'
   },
   {
     titulo: 'Comunicação visual',
@@ -55,12 +56,15 @@ const recursos = [
     texto: 'Registre atividades, participação e observações sem guardar dados pessoais.',
     pagina: 'Acompanhamento',
     simbolo: '▥',
-    classe: 'lilas'
+    classe: 'rosa'
   }
 ]
 
 function App() {
   const [paginaAtual, setPaginaAtual] = useState('Início')
+  const [painelAcessibilidade, setPainelAcessibilidade] = useState(false)
+  const [textoAmpliado, setTextoAmpliado] = useState(false)
+  const [reduzirAnimacoes, setReduzirAnimacoes] = useState(false)
   const [atividadeAtual, setAtividadeAtual] = useState('velha')
   const [perfis, setPerfis] = useState([])
   const [sessoes, setSessoes] = useState([])
@@ -206,10 +210,10 @@ function App() {
   }
 
   return (
-    <div className="app">
+    <div className={'app' + (textoAmpliado ? ' texto-ampliado' : '') + (reduzirAnimacoes ? ' sem-animacoes' : '')}>
       <aside className="menu-lateral">
         <div className="marca">
-          <span className="marca-simbolo" aria-hidden="true">N</span>
+          <span className="marca-simbolo"><LogoCerebro /></span>
           <span>Neuro<span>Aprender</span></span>
         </div>
         <nav aria-label="Menu principal">
@@ -221,17 +225,36 @@ function App() {
               aria-current={paginaAtual === pagina.nome ? 'page' : undefined}
               type="button"
             >
-              <span className="menu-icone" aria-hidden="true">{pagina.simbolo}</span>
+              <span className="menu-icone"><IconeMenu pagina={pagina.nome} /></span>
               {pagina.nome}
             </button>
           ))}
         </nav>
+        <div className="menu-acessibilidade">
+          <button type="button" className="menu-acesso-botao"
+            aria-expanded={painelAcessibilidade} aria-controls="painel-acessibilidade"
+            onClick={() => setPainelAcessibilidade(aberto => !aberto)}>
+            <span aria-hidden="true">⚙</span> Acessibilidade
+          </button>
+          {painelAcessibilidade && (
+            <div className="menu-acesso-painel" id="painel-acessibilidade">
+              <button type="button" aria-pressed={textoAmpliado}
+                onClick={() => setTextoAmpliado(atual => !atual)}>
+                Texto maior <span>{textoAmpliado ? 'Ativado' : 'Desativado'}</span>
+              </button>
+              <button type="button" aria-pressed={reduzirAnimacoes}
+                onClick={() => setReduzirAnimacoes(atual => !atual)}>
+                Reduzir animações <span>{reduzirAnimacoes ? 'Ativado' : 'Desativado'}</span>
+              </button>
+            </div>
+          )}
+        </div>
         <p className="menu-rodape">Um passo de cada vez.</p>
       </aside>
 
       <div className="area-principal">
         <header className="topo">
-          <span className="topo-titulo">NeuroAprender</span>
+          <span className="topo-titulo"><LogoCerebro /> NeuroAprender</span>
           <span className="topo-info">
             {api.MODO_DEMO ? (
               <span className="demo-topo">
@@ -249,19 +272,13 @@ function App() {
               <section className="destaque">
                 <div>
                   <p className="sobrelinha">Bem-vinda ao NeuroAprender</p>
-                  <h1>Aprender no próprio ritmo faz toda a diferença.</h1>
-                  <p className="descricao">Um espaço para apoiar a organização de atividades pedagógicas e rotinas visuais, respeitando as necessidades de cada criança.</p>
+                  <h1>Bem-vindo ao <span className="destaque-marca">NeuroAprender!</span></h1>
+                  <p className="descricao">Um espaço de aprendizagem inclusivo, com atividades visuais, lúdicas e adaptáveis. Cada conquista no seu ritmo!</p>
                   <button className="botao-principal" onClick={() => abrirPagina('Atividades')} type="button">
-                    Conhecer atividades <span aria-hidden="true">→</span>
+                    <span aria-hidden="true">▶</span> Começar agora
                   </button>
                 </div>
-                <div className="arte-destaque" aria-hidden="true">
-                  <div className="arte-circulo circulo-um"></div>
-                  <div className="arte-circulo circulo-dois"></div>
-                  <div className="arte-cartao cartao-um">✦</div>
-                  <div className="arte-cartao cartao-dois">✓</div>
-                  <div className="arte-cartao cartao-tres">▦</div>
-                </div>
+                <div className="arte-destaque"><IlustracaoBoasVindas /></div>
               </section>
               <div className="titulo-bloco">
                 <h2>Por onde começar?</h2>
@@ -269,12 +286,12 @@ function App() {
               </div>
               <section className="grade-recursos" aria-label="Áreas do projeto">
                 {recursos.map((recurso) => (
-                  <article className="recurso" key={recurso.pagina}>
-                    <span className={'recurso-icone ' + recurso.classe} aria-hidden="true">{recurso.simbolo}</span>
+                  <article className={'recurso recurso-tema-' + recurso.classe} key={recurso.pagina}>
+                    <span className={'recurso-icone ' + recurso.classe} aria-hidden="true">{recurso.simbolo === '✦' ? '🧩' : recurso.simbolo === '▦' ? '📅' : recurso.simbolo === '♡' ? '💬' : recurso.simbolo === '♙' ? '👤' : '📊'}</span>
                     <h3>{recurso.titulo}</h3>
                     <p>{recurso.texto}</p>
                     <button className="link-acao" onClick={() => abrirPagina(recurso.pagina)} type="button">
-                      Ver área <span aria-hidden="true">→</span>
+                      {recurso.pagina === 'Atividades' ? 'Começar atividades' : 'Explorar'} <span aria-hidden="true">→</span>
                     </button>
                   </article>
                 ))}
