@@ -59,3 +59,9 @@ A seção **Comunicação visual**, acessível pelo menu lateral e pela página 
 Os jogos **Números, Alfabeto, Silabário, Vogais e Animais** foram integrados à página `Atividades`. Cada um contém três níveis (fácil, médio e difícil), com cinco desafios por nível: **75 desafios no total**. Há imagens/ícones ilustrativos, alternativas acessíveis por teclado/toque, dicas, feedback acolhedor e progressão sem cronômetro nem penalidades. As opções são reordenadas entre desafios. Os conteúdos usam palavras e convenções do português brasileiro; devem ser revisados com a professora antes do uso pedagógico real.
 
 O modo demonstrativo não coleta respostas nem resultados individuais. No acompanhamento, os novos jogos estão disponíveis como atividades para registros fictícios. A lógica e a consistência do banco de desafios estão cobertas por `tests/jogosAprendizagem.test.js`; execute `npm test`.
+
+## Ampliação das fases pedagógicas
+
+Esta atualização amplia **oito jogos** sem eliminar desafios existentes. O **Jogo da Memória** oferece 12 fases progressivas (2 a 8 pares, símbolos variados e embaralhamento por partida). A **Sequência Lógica** oferece 18 situações de rotina, higiene, escola, alimentação, organização e lazer, com cartões em ordem embaralhada, dicas e progressão. O **Complete o Padrão** passa a oferecer 16 fases por nível (48 no total). **Números, Alfabeto, Silabário, Vogais e Animais** possuem 15 fases em cada um dos três níveis (225 desafios). As respostas não são associadas a perfis e não há cronômetro ou punição por erros. Antes do uso em sala de recursos, recomenda-se validação pedagógica das sequências, conteúdos e imagens.
+
+As regras e os conjuntos de fases são verificados por testes automatizados com `npm test`.
