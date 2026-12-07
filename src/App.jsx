@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react'
 import Associacao from './Associacao'
 import JogoDaVelha from './JogoDaVelha'
 import Damas from './Damas'
+import Cobrinha from './Cobrinha'
 import SequenciaLogica from './SequenciaLogica'
 import CompletarPadrao from './CompletarPadrao'
 import JogosAprendizagem from './JogosAprendizagem'
@@ -25,14 +26,14 @@ const paginas = [
 const recursos = [
   {
     titulo: 'Atividades pedagógicas',
-    texto: 'Dez jogos pedagógicos com níveis e atividades visuais, incluindo números, letras e animais.',
+    texto: 'Onze jogos pedagógicos com níveis e atividades visuais, incluindo números, letras e animais.',
     pagina: 'Atividades',
     simbolo: '✦',
     classe: 'amarelo'
   },
   {
     titulo: 'Rotinas visuais',
-    texto: 'Rotina de chegada interativa, com pausa e acompanhamento das etapas.',
+    texto: 'Rotinas interativas, com pausa e acompanhamento das etapas.',
     pagina: 'Rotinas visuais',
     simbolo: '▦',
     classe: 'lilas'
@@ -304,7 +305,7 @@ function App() {
             <section className="pagina-secao">
               <p className="sobrelinha">Atividades pedagógicas</p>
               <h1>Aprender com atividades visuais.</h1>
-              <p className="descricao">Explore dez jogos visuais, com atividades de raciocínio, alfabetização e descoberta, sem cronômetro ou penalidades. Cada atividade pode ser mediada por um profissional.</p>
+              <p className="descricao">Explore onze jogos visuais, com atividades de raciocínio, alfabetização e descoberta, com atividades no seu ritmo. Cada atividade pode ser mediada por um profissional.</p>
               <p className="atividades-grupo-titulo">Raciocínio e sequências</p>
               <div className="seletor-atividades" role="group" aria-label="Jogos de raciocínio e sequências">
                 <button type="button" aria-pressed={atividadeAtual === 'velha'} onClick={() => setAtividadeAtual('velha')}>
@@ -313,6 +314,7 @@ function App() {
                 <button type="button" aria-pressed={atividadeAtual === 'damas'} onClick={() => setAtividadeAtual('damas')}>
                   Jogo de damas
                 </button>
+                <button type="button" aria-pressed={atividadeAtual === 'cobrinha'} onClick={() => setAtividadeAtual('cobrinha')}>🐍 Jogo da cobrinha</button>
                 <button type="button" aria-pressed={atividadeAtual === 'associacao'} onClick={() => setAtividadeAtual('associacao')}>
                   Jogo da memória
                 </button>
@@ -340,6 +342,7 @@ function App() {
                 ? <JogosAprendizagem key={atividadeAtual} tipo={atividadeAtual} />
                 : atividadeAtual === 'velha' ? <JogoDaVelha />
                 : atividadeAtual === 'damas' ? <Damas />
+                : atividadeAtual === 'cobrinha' ? <Cobrinha />
                 : atividadeAtual === 'associacao' ? <Associacao />
                 : atividadeAtual === 'sequencia' ? <SequenciaLogica />
                 : <CompletarPadrao />}
@@ -350,7 +353,7 @@ function App() {
             <section className="pagina-secao">
               <p className="sobrelinha">Rotinas visuais</p>
               <h1>Uma etapa de cada vez.</h1>
-              <p className="descricao">Use esta rotina de chegada como exemplo. As marcações são temporárias e não identificam nenhuma criança.</p>
+              <p className="descricao">Escolha uma rotina visual de exemplo. As marcações são temporárias e não identificam nenhuma criança.</p>
               <RotinaVisual />
             </section>
           )}
