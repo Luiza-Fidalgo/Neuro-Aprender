@@ -10,6 +10,7 @@ import JogosAprendizagem from './JogosAprendizagem'
 import RotinaVisual from './RotinaVisual'
 import ComunicacaoVisual from './ComunicacaoVisual'
 import Perfis from './Perfis'
+import Materiais from './Materiais'
 import Acompanhamento from './Acompanhamento'
 import Login from './Login'
 import * as api from './api'
@@ -20,11 +21,13 @@ const paginas = [
   { nome: 'Atividades', simbolo: '✦' },
   { nome: 'Rotinas visuais', simbolo: '▦' },
   { nome: 'Comunicação visual', simbolo: '♡' },
+  { nome: 'Materiais pedagógicos', simbolo: '▤' },
   { nome: 'Perfis', simbolo: '♙' },
   { nome: 'Acompanhamento', simbolo: '▥' }
 ]
 
 const recursos = [
+  { titulo: 'Materiais pedagógicos', texto: '35 recursos para professores, com atividades e cartões para impressão.', pagina: 'Materiais pedagógicos', simbolo: '▤', classe: 'lilas' },
   {
     titulo: 'Atividades pedagógicas',
     texto: 'Quatorze jogos pedagógicos com níveis e atividades visuais, incluindo números, letras e animais.',
@@ -227,7 +230,7 @@ function App() {
               aria-current={paginaAtual === pagina.nome ? 'page' : undefined}
               type="button"
             >
-              <span className="menu-icone"><IconeMenu pagina={pagina.nome} /></span>
+              <span className="menu-icone">{pagina.nome === 'Materiais pedagógicos' ? '📚' : <IconeMenu pagina={pagina.nome} />}</span>
               {pagina.nome}
             </button>
           ))}
@@ -289,7 +292,7 @@ function App() {
               <section className="grade-recursos" aria-label="Áreas do projeto">
                 {recursos.map((recurso) => (
                   <article className={'recurso recurso-tema-' + recurso.classe} key={recurso.pagina}>
-                    <span className={'recurso-icone ' + recurso.classe} aria-hidden="true">{recurso.simbolo === '✦' ? '🧩' : recurso.simbolo === '▦' ? '📅' : recurso.simbolo === '♡' ? '💬' : recurso.simbolo === '♙' ? '👤' : '📊'}</span>
+                    <span className={'recurso-icone ' + recurso.classe} aria-hidden="true">{recurso.simbolo === '▤' ? '📚' : recurso.simbolo === '✦' ? '🧩' : recurso.simbolo === '▦' ? '📅' : recurso.simbolo === '♡' ? '💬' : recurso.simbolo === '♙' ? '👤' : '📊'}</span>
                     <h3>{recurso.titulo}</h3>
                     <p>{recurso.texto}</p>
                     <button className="link-acao" onClick={() => abrirPagina(recurso.pagina)} type="button">
@@ -367,6 +370,7 @@ function App() {
           )}
 
           {paginaAtual === 'Comunicação visual' && <ComunicacaoVisual />}
+          {paginaAtual === 'Materiais pedagógicos' && <Materiais />}
 
           {paginaAtual === 'Perfis' && (verificando ? <div className="estado-vazio">Verificando acesso...</div> : !autenticado ? <Login onEntrar={entrar} /> : (
             <Perfis
