@@ -11,6 +11,8 @@ import RotinaVisual from './RotinaVisual'
 import ComunicacaoVisual from './ComunicacaoVisual'
 import Perfis from './Perfis'
 import Materiais from './Materiais'
+import Espaco from './Espaco'
+const paginasExtras = ["Histórias sociais","Cantinho da calma","Criador de rotinas","Criador de atividades","Conquistas","Painel pedagógico","Central de acessibilidade"]
 import Acompanhamento from './Acompanhamento'
 import Login from './Login'
 import * as api from './api'
@@ -23,7 +25,8 @@ const paginas = [
   { nome: 'Comunicação visual', simbolo: '♡' },
   { nome: 'Materiais pedagógicos', simbolo: '▤' },
   { nome: 'Perfis', simbolo: '♙' },
-  { nome: 'Acompanhamento', simbolo: '▥' }
+  { nome: 'Acompanhamento', simbolo: '▥' },
+  ...paginasExtras.map(nome=>({nome,simbolo:'✦'}))
 ]
 
 const recursos = [
@@ -66,6 +69,10 @@ const recursos = [
 ]
 
 function App() {
+  const [conquistas,setConquistas]=useState([])
+  const [contraste,setContraste]=useState(false)
+  const [foco,setFoco]=useState(false)
+  function conquistar(t){setConquistas(v=>v.includes(t)?v:[...v,t])}
   const [paginaAtual, setPaginaAtual] = useState('Início')
   const [painelAcessibilidade, setPainelAcessibilidade] = useState(false)
   const [textoAmpliado, setTextoAmpliado] = useState(false)
@@ -112,6 +119,8 @@ function App() {
 
   function abrirPagina(nome) {
     setPaginaAtual(nome)
+    if(nome==='Atividades') conquistar('Explorei uma atividade')
+    if(nome==='Materiais pedagógicos') conquistar('Conheci os materiais')
     setErroServidor('')
     window.scrollTo({ top: 0, behavior: 'auto' })
   }
@@ -215,7 +224,7 @@ function App() {
   }
 
   return (
-    <div className={'app' + (textoAmpliado ? ' texto-ampliado' : '') + (reduzirAnimacoes ? ' sem-animacoes' : '')}>
+    <div className={'app' + (textoAmpliado ? ' texto-ampliado' : '') + (reduzirAnimacoes ? ' sem-animacoes' : '') + (contraste?' alto-contraste':'') + (foco?' modo-foco':'')}>
       <aside className="menu-lateral">
         <div className="marca">
           <span className="marca-simbolo"><LogoCerebro /></span>
@@ -230,7 +239,7 @@ function App() {
               aria-current={paginaAtual === pagina.nome ? 'page' : undefined}
               type="button"
             >
-              <span className="menu-icone">{pagina.nome === 'Materiais pedagógicos' ? '📚' : <IconeMenu pagina={pagina.nome} />}</span>
+              <span className="menu-icone">{pagina.nome === 'Materiais pedagógicos' ? '📚' : paginasExtras.includes(pagina.nome) ? '✦' : <IconeMenu pagina={pagina.nome} />}</span>
               {pagina.nome}
             </button>
           ))}
@@ -371,6 +380,7 @@ function App() {
 
           {paginaAtual === 'Comunicação visual' && <ComunicacaoVisual />}
           {paginaAtual === 'Materiais pedagógicos' && <Materiais />}
+          {paginasExtras.includes(paginaAtual) && <Espaco key={paginaAtual} tipo={paginaAtual} sessoes={sessoes} perfis={perfis} conquistas={conquistas} onConquista={conquistar} textoAmpliado={textoAmpliado} reduzirAnimacoes={reduzirAnimacoes} setTextoAmpliado={setTextoAmpliado} setReduzirAnimacoes={setReduzirAnimacoes} contraste={contraste} setContraste={setContraste} foco={foco} setFoco={setFoco}/>}
 
           {paginaAtual === 'Perfis' && (verificando ? <div className="estado-vazio">Verificando acesso...</div> : !autenticado ? <Login onEntrar={entrar} /> : (
             <Perfis
