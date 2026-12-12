@@ -13,6 +13,7 @@ import Perfis from './Perfis'
 import Materiais from './Materiais'
 import Espaco from './Espaco'
 import NovasAreas, { novasAreas } from './NovasAreas'
+import './refinamento.css'
 const paginasExtras = ["Histórias sociais","Cantinho da calma","Criador de rotinas","Criador de atividades","Conquistas","Painel pedagógico","Central de acessibilidade"]
 import Acompanhamento from './Acompanhamento'
 import Login from './Login'
@@ -71,6 +72,7 @@ const recursos = [
 ]
 
 function App() {
+  const [menuAberto,setMenuAberto]=useState(false)
   const [conquistas,setConquistas]=useState([])
   const [contraste,setContraste]=useState(false)
   const [foco,setFoco]=useState(false)
@@ -121,6 +123,7 @@ function App() {
 
   function abrirPagina(nome) {
     setPaginaAtual(nome)
+    setMenuAberto(false)
     if(nome==='Atividades') conquistar('Explorei uma atividade')
     if(nome==='Materiais pedagógicos') conquistar('Conheci os materiais')
     setErroServidor('')
@@ -227,12 +230,13 @@ function App() {
 
   return (
     <div className={'app' + (textoAmpliado ? ' texto-ampliado' : '') + (reduzirAnimacoes ? ' sem-animacoes' : '') + (contraste?' alto-contraste':'') + (foco?' modo-foco':'')}>
-      <aside className="menu-lateral">
+      <aside className={"menu-lateral"+(menuAberto?" na-menu-aberto":"")}>
         <div className="marca">
           <span className="marca-simbolo"><LogoCerebro /></span>
           <span>Neuro<span>Aprender</span></span>
         </div>
-        <nav aria-label="Menu principal">
+        <button className="na-menu-toggle" type="button" aria-expanded={menuAberto} aria-controls="menu-principal" onClick={()=>setMenuAberto(v=>!v)}>{menuAberto?"Fechar menu":"☰ Explorar áreas"}</button>
+        <nav id="menu-principal" aria-label="Menu principal">
           {gruposMenu.map(([grupo,nomes])=><React.Fragment key={grupo}><p className="menu-grupo-titulo">{grupo}</p>{nomes.map(nome=>({nome})).map((pagina) => (
             <button
               key={pagina.nome}
@@ -241,7 +245,7 @@ function App() {
               aria-current={paginaAtual === pagina.nome ? 'page' : undefined}
               type="button"
             >
-              <span className="menu-icone">{pagina.nome === 'Materiais pedagógicos' ? '📚' : (paginasExtras.includes(pagina.nome)||novasAreas.includes(pagina.nome)) ? '✦' : <IconeMenu pagina={pagina.nome} />}</span>
+              <span className="menu-icone"><IconeMenu pagina={pagina.nome} /></span>
               {pagina.nome}
             </button>
           ))}</React.Fragment>)}
@@ -297,13 +301,19 @@ function App() {
                 <div className="arte-destaque"><IlustracaoBoasVindas /></div>
               </section>
               <div className="titulo-bloco">
-                <h2>Por onde começar?</h2>
+                <h2>Um espaço para cada pessoa</h2>
                 <p>Escolha uma área para conhecer o projeto.</p>
               </div>
+              <section className="na-portais" aria-label="Espaços do NeuroAprender">{[
+['crianca','Espaço da criança','Brincar, descobrir e aprender no seu ritmo.','Atividades'],
+['professor','Espaço do professor','Planejar, adaptar e construir novas possibilidades.','Materiais pedagógicos'],
+['familia','Espaço da família','Acolher e apoiar a aprendizagem em casa.','Orientações para famílias']
+].map(([classe,titulo,descricao,pagina])=><article className={'na-portal '+classe} key={classe}><svg viewBox="0 0 90 80" aria-hidden="true"><rect x="7" y="7" width="76" height="66" rx="22" fill={classe==='crianca'?'#d9c3fa':classe==='professor'?'#c5e4ec':'#f8d9ae'}/>{classe==='crianca'?<><circle cx="45" cy="31" r="16" fill="#b87950"/><path d="M29 30q-4-24 16-24t16 24q-10-2-16-11-6 9-16 11" fill="#49302b"/><path d="M22 70q0-23 23-23t23 23" fill="#8154c4"/><circle cx="39" cy="32" r="2" fill="#30234c"/><circle cx="51" cy="32" r="2" fill="#30234c"/><path d="M40 39q5 5 10 0" fill="none" stroke="#30234c" strokeWidth="2"/></>:classe==='professor'?<><path d="M16 24q17-6 29 5 12-11 29-5v34q-17-6-29 5-12-11-29-5Z" fill="white" stroke="#38788d" strokeWidth="3"/><path d="M45 29v34M24 35l13 3m16 0 13-3M24 44l13 3m16 0 13-3" stroke="#38788d" strokeWidth="2" fill="none"/></>:<><circle cx="30" cy="30" r="12" fill="#ad6b46"/><circle cx="60" cy="30" r="12" fill="#e1a97e"/><path d="M13 67q0-23 17-23t17 23M43 67q0-23 17-23t17 23" fill="#a66b44"/><path d="M45 55c-14-9-13-20-5-20 3 0 5 2 5 4 0-2 2-4 5-4 8 0 9 11-5 20" fill="#fff"/></>}</svg><h3>{titulo}</h3><p>{descricao}</p><button onClick={()=>abrirPagina(pagina)}>Explorar espaço →</button></article>)}</section>
+              <div className="titulo-bloco"><h2>Recursos em destaque</h2><p>Encontre ferramentas para o seu dia a dia.</p></div>
               <section className="grade-recursos" aria-label="Áreas do projeto">
                 {recursos.map((recurso) => (
                   <article className={'recurso recurso-tema-' + recurso.classe} key={recurso.pagina}>
-                    <span className={'recurso-icone ' + recurso.classe} aria-hidden="true">{recurso.simbolo === '▤' ? '📚' : recurso.simbolo === '✦' ? '🧩' : recurso.simbolo === '▦' ? '📅' : recurso.simbolo === '♡' ? '💬' : recurso.simbolo === '♙' ? '👤' : '📊'}</span>
+                    <span className={'recurso-icone ' + recurso.classe} aria-hidden="true"><IconeMenu pagina={recurso.pagina} /></span>
                     <h3>{recurso.titulo}</h3>
                     <p>{recurso.texto}</p>
                     <button className="link-acao" onClick={() => abrirPagina(recurso.pagina)} type="button">
