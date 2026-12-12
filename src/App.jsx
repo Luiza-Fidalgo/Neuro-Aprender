@@ -12,12 +12,14 @@ import ComunicacaoVisual from './ComunicacaoVisual'
 import Perfis from './Perfis'
 import Materiais from './Materiais'
 import Espaco from './Espaco'
+import NovasAreas, { novasAreas } from './NovasAreas'
 const paginasExtras = ["Histórias sociais","Cantinho da calma","Criador de rotinas","Criador de atividades","Conquistas","Painel pedagógico","Central de acessibilidade"]
 import Acompanhamento from './Acompanhamento'
 import Login from './Login'
 import * as api from './api'
 import { LogoCerebro, IconeMenu, IlustracaoBoasVindas } from './IdentidadeNeuro'
 
+const gruposMenu = [["Principal",["Início"]],["Espaço da criança",["Atividades","Rotinas visuais","Agenda visual","Comunicação visual","Prancha personalizável","Histórias sociais","Cantinho da calma","Atividades sensoriais","Habilidades cotidianas","Conquistas"]],["Espaço do professor",["Materiais pedagógicos","Criador de atividades","Atividades adaptadas","Criador de rotinas","Meu livro personalizado","PEI","Perfis","Acompanhamento","Painel pedagógico","Modo apresentação"]],["Espaço da família",["Orientações para famílias"]],["Configurações",["Central de acessibilidade","Modo offline"]]]
 const paginas = [
   { nome: 'Início', simbolo: '⌂' },
   { nome: 'Atividades', simbolo: '✦' },
@@ -231,7 +233,7 @@ function App() {
           <span>Neuro<span>Aprender</span></span>
         </div>
         <nav aria-label="Menu principal">
-          {paginas.map((pagina) => (
+          {gruposMenu.map(([grupo,nomes])=><React.Fragment key={grupo}><p className="menu-grupo-titulo">{grupo}</p>{nomes.map(nome=>({nome})).map((pagina) => (
             <button
               key={pagina.nome}
               className={'menu-item ' + (paginaAtual === pagina.nome ? 'selecionado' : '')}
@@ -239,10 +241,10 @@ function App() {
               aria-current={paginaAtual === pagina.nome ? 'page' : undefined}
               type="button"
             >
-              <span className="menu-icone">{pagina.nome === 'Materiais pedagógicos' ? '📚' : paginasExtras.includes(pagina.nome) ? '✦' : <IconeMenu pagina={pagina.nome} />}</span>
+              <span className="menu-icone">{pagina.nome === 'Materiais pedagógicos' ? '📚' : (paginasExtras.includes(pagina.nome)||novasAreas.includes(pagina.nome)) ? '✦' : <IconeMenu pagina={pagina.nome} />}</span>
               {pagina.nome}
             </button>
-          ))}
+          ))}</React.Fragment>)}
         </nav>
         <div className="menu-acessibilidade">
           <button type="button" className="menu-acesso-botao"
@@ -380,7 +382,8 @@ function App() {
 
           {paginaAtual === 'Comunicação visual' && <ComunicacaoVisual />}
           {paginaAtual === 'Materiais pedagógicos' && <Materiais />}
-          {paginasExtras.includes(paginaAtual) && <Espaco key={paginaAtual} tipo={paginaAtual} sessoes={sessoes} perfis={perfis} conquistas={conquistas} onConquista={conquistar} textoAmpliado={textoAmpliado} reduzirAnimacoes={reduzirAnimacoes} setTextoAmpliado={setTextoAmpliado} setReduzirAnimacoes={setReduzirAnimacoes} contraste={contraste} setContraste={setContraste} foco={foco} setFoco={setFoco}/>}
+          {novasAreas.includes(paginaAtual) && <NovasAreas key={paginaAtual} tipo={paginaAtual} abrirPagina={abrirPagina}/>}
+          {paginasExtras.includes(paginaAtual) && (paginaAtual==='Painel pedagógico'&&!autenticado ? <Login onEntrar={entrar}/> : <Espaco key={paginaAtual} tipo={paginaAtual} sessoes={sessoes} perfis={perfis} conquistas={conquistas} onConquista={conquistar} textoAmpliado={textoAmpliado} reduzirAnimacoes={reduzirAnimacoes} setTextoAmpliado={setTextoAmpliado} setReduzirAnimacoes={setReduzirAnimacoes} contraste={contraste} setContraste={setContraste} foco={foco} setFoco={setFoco}/>)}
 
           {paginaAtual === 'Perfis' && (verificando ? <div className="estado-vazio">Verificando acesso...</div> : !autenticado ? <Login onEntrar={entrar} /> : (
             <Perfis
