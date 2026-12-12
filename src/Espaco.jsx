@@ -7,7 +7,7 @@ const stories=[
 ['Quando a rotina muda',['📅 Hoje o plano mudou.','💜 Posso sentir coisas diferentes.','🙋 Posso perguntar o que acontece depois.'],'O que posso perguntar?','O que acontece depois?','Não posso perguntar'],
 ['Indo ao dentista',['🦷 O dentista cuida dos dentes.','💬 Posso perguntar antes de começar.','✋ Posso sinalizar se precisar de pausa.'],'Como posso comunicar desconforto?','Sinalizar uma pausa','Esconder sempre'],
 ['Conhecendo novos amigos',['👋 Posso dizer olá do meu jeito.','🧸 Podemos escolher brincar juntos.','💜 Também posso escolher ficar sozinho.'],'Posso escolher brincar sozinho?','Sim','Não'],
-['Quando preciso de pausa',['🔊 Às vezes o ambiente fica intenso.','✋ Posso mostrar que preciso de pausa.','🪑 Posso procurar um lugar confortável com apoio.'],'O que posso comunicar?','Preciso de pausa','Não posso escolher']]
+['Quando preciso de pausa',['🔊 Às vezes o ambiente fica intenso.','✋ Posso mostrar que preciso de pausa.','🪑 Posso procurar um lugar confortável com apoio.'],'O que posso comunicar?','Preciso de pausa','Não posso escolher']
 ]
 const cards=['🚪 Chegar','🎒 Guardar mochila','🧼 Lavar mãos','📚 Estudar','🍎 Lanche','💧 Beber água','🧩 Brincar','⏸ Pausa','🏠 Ir para casa','🪥 Escovar dentes','🛏 Dormir']
 const themes={Animais:['🐶','🐱','🐰','🐢','🐟','🦋'],Frutas:['🍎','🍌','🍇','🍐','🍓','🍊'],Formas:['●','■','▲','★','♥','◆']}
